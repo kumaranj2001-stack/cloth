@@ -1,11 +1,12 @@
 import { IInvoiceRepository } from '../../contracts/IRepositories';
 import { Invoice } from '../../../../entities/invoice/model/types';
+import { safeStorage } from '../../../lib/safeStorage';
 
 export class MockInvoiceRepository implements IInvoiceRepository {
   private invoices: Invoice[] = [];
 
   constructor() {
-    const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('quratech_invoices') : null;
+    const saved = safeStorage.getItem('quratech_invoices');
     if (saved) {
       try {
         this.invoices = JSON.parse(saved);
@@ -16,12 +17,7 @@ export class MockInvoiceRepository implements IInvoiceRepository {
   }
 
   private saveToStorage() {
-    if (typeof localStorage === 'undefined') return;
-    try {
-      localStorage.setItem('quratech_invoices', JSON.stringify(this.invoices));
-    } catch {
-      // storage quota handling
-    }
+    safeStorage.setItem('quratech_invoices', JSON.stringify(this.invoices));
   }
 
   async createInvoice(invoice: Invoice): Promise<Invoice> {

@@ -43,7 +43,7 @@ import { AlterationModal } from './features/alteration/ui/AlterationModal';
 import { GstReportModal } from './features/compliance/ui/GstReportModal';
 import { ZReportModal } from './features/zreport/ui/ZReportModal';
 import { CashierPinOverlay } from './features/auth/ui/CashierPinOverlay';
-import { MunimShell } from './munim/components/layout/MunimShell';
+import { CuratechShell } from './curatech/components/layout/CuratechShell';
 
 type NavTab = 'billing' | 'stock_aging';
 
@@ -55,7 +55,7 @@ interface ScanToastNotification {
   price: number;
 }
 
-const MainPosApp: React.FC<{ onReturnToMunim?: () => void }> = ({ onReturnToMunim }) => {
+const MainPosApp: React.FC<{ onReturnToCuratech?: () => void }> = ({ onReturnToCuratech }) => {
   const { variantRepo } = useRepositories();
 
   // Store & Staff session
@@ -247,7 +247,7 @@ const MainPosApp: React.FC<{ onReturnToMunim?: () => void }> = ({ onReturnToMuni
         onOpenCamera={() => setIsCameraOpen(true)}
         onOpenParkedBills={() => setIsParkedBillsOpen(true)}
         onOpenHelp={() => setIsHelpOpen(true)}
-        onReturnToMunim={onReturnToMunim}
+        onReturnToCuratech={onReturnToCuratech}
       />
 
       {/* Module Sub-Navigation Ribbon (Streamlined without visual clutter) */}
@@ -498,14 +498,14 @@ const MainPosApp: React.FC<{ onReturnToMunim?: () => void }> = ({ onReturnToMuni
 };
 
 export function App() {
-  const [appMode, setAppMode] = useState<'munim' | 'retail_pos'>('munim');
+  const [appMode, setAppMode] = useState<'curatech' | 'retail_pos'>('curatech');
 
   return (
     <RepositoryProvider>
-      {appMode === 'munim' ? (
-        <MunimShell onSwitchToRetailPos={() => setAppMode('retail_pos')} />
+      {appMode === 'curatech' ? (
+        <CuratechShell onSwitchToRetailPos={() => setAppMode('retail_pos')} />
       ) : (
-        <MainPosApp onReturnToMunim={() => setAppMode('munim')} />
+        <MainPosApp onReturnToCuratech={() => setAppMode('curatech')} />
       )}
     </RepositoryProvider>
   );

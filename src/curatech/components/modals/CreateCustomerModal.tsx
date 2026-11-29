@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, Check, Building, ShieldCheck, UserCheck, AlertCircle } from 'lucide-react';
-import { useMunimStore } from '../../store/munimStore';
+import { useCuratechStore } from '../../store/curatechStore';
 import { PartyGroup } from '../../types/erpTypes';
 
 export const CreateCustomerModal: React.FC = () => {
@@ -9,7 +9,7 @@ export const CreateCustomerModal: React.FC = () => {
     setIsCreateCustomerModalOpen,
     createCustomer,
     getActiveCompany,
-  } = useMunimStore();
+  } = useCuratechStore();
 
   const activeCompany = getActiveCompany();
 

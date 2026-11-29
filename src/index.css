@@ -21,7 +21,7 @@
   }
 }
 
-/* Crisp Munim ERP custom scrollbars */
+/* Crisp Curatech ERP custom scrollbars */
 ::-webkit-scrollbar {
   width: 5px;
   height: 5px;
@@ -37,7 +37,7 @@
   background: #9CA3AF;
 }
 
-/* Munim Design Tokens and Utilities */
+/* Curatech Design Tokens and Utilities */
 .hairline-border {
   border: 1px solid #E5E7EB;
 }

@@ -1,11 +1,11 @@
 import React from 'react';
 import { X, Check, ShieldCheck, Zap, Award, Star } from 'lucide-react';
-import { useMunimStore } from '../../store/munimStore';
+import { useCuratechStore } from '../../store/curatechStore';
 
 export const TrialBuyNowModal: React.FC = () => {
-  const isOpen = useMunimStore((s) => s.isTrialBuyNowOpen);
-  const onClose = () => useMunimStore.getState().setIsTrialBuyNowOpen(false);
-  const activeCompany = useMunimStore((s) => s.getActiveCompany());
+  const isOpen = useCuratechStore((s) => s.isTrialBuyNowOpen);
+  const onClose = () => useCuratechStore.getState().setIsTrialBuyNowOpen(false);
+  const activeCompany = useCuratechStore((s) => s.getActiveCompany());
 
   if (!isOpen) return null;
 
@@ -79,7 +79,7 @@ export const TrialBuyNowModal: React.FC = () => {
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-base font-bold text-gray-900">
-                  Upgrade {activeCompany.name} to Munim Cloud Pro
+                  Upgrade {activeCompany.name} to Curatech Cloud Pro
                 </h2>
                 <span className="px-2 py-0.5 text-[11px] font-semibold bg-rose-100 text-rose-700 rounded-full border border-rose-200">
                   {activeCompany.trialDaysRemaining} days remaining in trial

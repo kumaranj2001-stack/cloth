@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, Send, Bot, User, CheckCheck, PhoneCall, Paperclip } from 'lucide-react';
-import { useMunimStore } from '../../store/munimStore';
+import { useCuratechStore } from '../../store/curatechStore';
 
 interface ChatMessage {
   id: string;
@@ -10,16 +10,16 @@ interface ChatMessage {
 }
 
 export const LiveChatWidget: React.FC = () => {
-  const isOpen = useMunimStore((s) => s.isLiveChatOpen);
-  const onClose = () => useMunimStore.getState().setIsLiveChatOpen(false);
-  const isOnline = useMunimStore((s) => s.isLiveChatOnline);
+  const isOpen = useCuratechStore((s) => s.isLiveChatOpen);
+  const onClose = () => useCuratechStore.getState().setIsLiveChatOpen(false);
+  const isOnline = useCuratechStore((s) => s.isLiveChatOnline);
 
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: 'msg-1',
       sender: 'agent',
-      text: 'Namaste! Welcome to Munim Support. I am Priya. How can I assist you with your billing, GST e-invoices, or inventory today?',
+      text: 'Namaste! Welcome to Curatech Support. I am Priya. How can I assist you with your billing, GST e-invoices, or inventory today?',
       time: '10:00 AM',
     },
   ]);
@@ -74,7 +74,7 @@ export const LiveChatWidget: React.FC = () => {
           </div>
           <div>
             <div className="text-sm font-semibold flex items-center gap-1.5">
-              <span>Munim Help Desk</span>
+              <span>Curatech Help Desk</span>
               <span className="text-[10px] bg-white/20 px-1.5 py-0.5 rounded text-white font-normal">
                 {isOnline ? 'Online' : 'Offline'}
               </span>

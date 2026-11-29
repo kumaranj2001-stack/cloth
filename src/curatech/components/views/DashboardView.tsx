@@ -8,7 +8,6 @@ import {
   Wallet,
   AlertTriangle,
   Plus,
-  RefreshCw,
   ArrowUpRight,
   FileText,
   Package,
@@ -16,20 +15,19 @@ import {
   Layers,
   Sparkles,
 } from 'lucide-react';
-import { useMunimStore } from '../../store/munimStore';
+import { useCuratechStore } from '../../store/curatechStore';
 
 export const DashboardView: React.FC = () => {
-  const activeCompany = useMunimStore((s) => s.getActiveCompany());
-  const activeFinancialYearId = useMunimStore((s) => s.activeFinancialYearId);
-  const kpis = useMunimStore((s) => s.getDashboardKPIs());
-  const items = useMunimStore((s) => s.getScopedItems());
-  const salesOrders = useMunimStore((s) => s.getScopedSalesOrders());
-  const customers = useMunimStore((s) => s.getScopedCustomers());
+  const activeCompany = useCuratechStore((s) => s.getActiveCompany());
+  const activeFinancialYearId = useCuratechStore((s) => s.activeFinancialYearId);
+  const kpis = useCuratechStore((s) => s.getDashboardKPIs());
+  const items = useCuratechStore((s) => s.getScopedItems());
+  const salesOrders = useCuratechStore((s) => s.getScopedSalesOrders());
 
-  const setIsCreateCustomerModalOpen = useMunimStore((s) => s.setIsCreateCustomerModalOpen);
-  const setIsCreateSalesOrderModalOpen = useMunimStore((s) => s.setIsCreateSalesOrderModalOpen);
-  const setIsCreateItemModalOpen = useMunimStore((s) => s.setIsCreateItemModalOpen);
-  const setActiveRoute = useMunimStore((s) => s.setActiveRoute);
+  const setIsCreateCustomerModalOpen = useCuratechStore((s) => s.setIsCreateCustomerModalOpen);
+  const setIsCreateSalesOrderModalOpen = useCuratechStore((s) => s.setIsCreateSalesOrderModalOpen);
+  const setIsCreateItemModalOpen = useCuratechStore((s) => s.setIsCreateItemModalOpen);
+  const setActiveRoute = useCuratechStore((s) => s.setActiveRoute);
 
   const [dateRange, setDateRange] = useState('This FY (2026-27)');
 

@@ -1,10 +1,10 @@
 import React, { useEffect } from 'react';
 import { X, Keyboard, Command } from 'lucide-react';
-import { useMunimStore } from '../../store/munimStore';
+import { useCuratechStore } from '../../store/curatechStore';
 
 export const KeyboardShortcutsModal: React.FC = () => {
-  const isOpen = useMunimStore((s) => s.isShortcutsModalOpen);
-  const onClose = () => useMunimStore.getState().setIsShortcutsModalOpen(false);
+  const isOpen = useCuratechStore((s) => s.isShortcutsModalOpen);
+  const onClose = () => useCuratechStore.getState().setIsShortcutsModalOpen(false);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {

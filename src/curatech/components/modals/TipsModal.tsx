@@ -1,10 +1,10 @@
 import React from 'react';
 import { X, Lightbulb, Sparkles, CheckCircle2 } from 'lucide-react';
-import { useMunimStore } from '../../store/munimStore';
+import { useCuratechStore } from '../../store/curatechStore';
 
 export const TipsModal: React.FC = () => {
-  const isOpen = useMunimStore((s) => s.isTipsModalOpen);
-  const onClose = () => useMunimStore.getState().setIsTipsModalOpen(false);
+  const isOpen = useCuratechStore((s) => s.isTipsModalOpen);
+  const onClose = () => useCuratechStore.getState().setIsTipsModalOpen(false);
 
   if (!isOpen) return null;
 
@@ -47,7 +47,7 @@ export const TipsModal: React.FC = () => {
             </div>
             <div>
               <h2 className="text-base font-semibold text-gray-900">Tips & Product Updates</h2>
-              <p className="text-xs text-gray-500">Munim Cloud Pro power-user advice</p>
+              <p className="text-xs text-gray-500">Curatech Cloud Pro power-user advice</p>
             </div>
           </div>
           <button

@@ -23,7 +23,7 @@ interface BillingHeaderProps {
   onOpenCamera: () => void;
   onOpenParkedBills: () => void;
   onOpenHelp: () => void;
-  onReturnToMunim?: () => void;
+  onReturnToCuratech?: () => void;
 }
 
 export const BillingHeader: React.FC<BillingHeaderProps> = ({
@@ -36,7 +36,7 @@ export const BillingHeader: React.FC<BillingHeaderProps> = ({
   onOpenCamera,
   onOpenParkedBills,
   onOpenHelp,
-  onReturnToMunim,
+  onReturnToCuratech,
 }) => {
   const parkedBills = useCartStore(state => state.parkedBills);
   const clearCart = useCartStore(state => state.clearCart);
@@ -65,15 +65,15 @@ export const BillingHeader: React.FC<BillingHeaderProps> = ({
           </div>
         </div>
 
-        {onReturnToMunim && (
+        {onReturnToCuratech && (
           <button
             type="button"
-            onClick={onReturnToMunim}
+            onClick={onReturnToCuratech}
             className="ml-2 px-2.5 py-1 text-xs font-semibold bg-[#1B59F8] hover:bg-blue-600 text-white rounded-md flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm"
-            title="Switch back to Munim SaaS ERP"
+            title="Switch back to Curatech SaaS ERP"
           >
-            <span className="w-4 h-4 rounded bg-white text-[#1B59F8] font-bold text-[10px] flex items-center justify-center">m</span>
-            <span>Munim ERP</span>
+            <span className="w-4 h-4 rounded bg-white text-[#1B59F8] font-bold text-[10px] flex items-center justify-center">c</span>
+            <span>Curatech ERP</span>
           </button>
         )}
       </div>

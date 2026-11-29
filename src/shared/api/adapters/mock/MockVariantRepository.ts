@@ -1,6 +1,7 @@
 import { IVariantRepository } from '../../contracts/IRepositories';
 import { ApparelVariant } from '../../../../entities/apparel/model/types';
 import { INITIAL_VARIANTS } from './seedData';
+import { safeStorage } from '../../../lib/safeStorage';
 
 export class MockVariantRepository implements IVariantRepository {
   private variants: ApparelVariant[];
@@ -8,7 +9,7 @@ export class MockVariantRepository implements IVariantRepository {
   private skuMap: Map<string, ApparelVariant> = new Map();
 
   constructor() {
-    const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('quratech_variants') : null;
+    const saved = safeStorage.getItem('quratech_variants');
     if (saved) {
       try {
         this.variants = JSON.parse(saved);
@@ -23,12 +24,7 @@ export class MockVariantRepository implements IVariantRepository {
   }
 
   private saveToStorage() {
-    if (typeof localStorage === 'undefined') return;
-    try {
-      localStorage.setItem('quratech_variants', JSON.stringify(this.variants));
-    } catch {
-      // ignore quota errors
-    }
+    safeStorage.setItem('quratech_variants', JSON.stringify(this.variants));
   }
 
   private rebuildIndexes() {

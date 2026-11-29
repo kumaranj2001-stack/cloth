@@ -15,15 +15,15 @@ import {
   Printer,
   ChevronDown,
 } from 'lucide-react';
-import { useMunimStore } from '../../store/munimStore';
+import { useCuratechStore } from '../../store/curatechStore';
 import { ItemMasterRecord } from '../../types/erpTypes';
 
 export const ItemMasterView: React.FC = () => {
-  const items = useMunimStore((s) => s.getScopedItems());
-  const itemGroups = useMunimStore((s) => s.itemGroups);
-  const itemCategories = useMunimStore((s) => s.itemCategories);
-  const setIsCreateItemModalOpen = useMunimStore((s) => s.setIsCreateItemModalOpen);
-  const deleteItem = useMunimStore((s) => s.deleteItem);
+  const items = useCuratechStore((s) => s.getScopedItems());
+  const itemGroups = useCuratechStore((s) => s.itemGroups);
+  const itemCategories = useCuratechStore((s) => s.itemCategories);
+  const setIsCreateItemModalOpen = useCuratechStore((s) => s.setIsCreateItemModalOpen);
+  const deleteItem = useCuratechStore((s) => s.deleteItem);
 
   const [search, setSearch] = useState('');
   const [selectedGroup, setSelectedGroup] = useState('All');
@@ -83,7 +83,7 @@ export const ItemMasterView: React.FC = () => {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `munim_items_${Date.now()}.csv`);
+    link.setAttribute('download', `curatech_items_${Date.now()}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

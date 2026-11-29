@@ -9,17 +9,17 @@ import {
   HelpCircle,
   Plus,
 } from 'lucide-react';
-import { useMunimStore } from '../../store/munimStore';
+import { useCuratechStore } from '../../store/curatechStore';
 
 export const CreateItemModal: React.FC = () => {
-  const isOpen = useMunimStore((s) => s.isCreateItemModalOpen);
-  const onClose = () => useMunimStore.getState().setIsCreateItemModalOpen(false);
-  const createItem = useMunimStore((s) => s.createItem);
-  const itemGroups = useMunimStore((s) => s.itemGroups);
-  const itemCategories = useMunimStore((s) => s.itemCategories);
-  const itemUnits = useMunimStore((s) => s.itemUnits);
-  const createItemGroup = useMunimStore((s) => s.createItemGroup);
-  const createItemCategory = useMunimStore((s) => s.createItemCategory);
+  const isOpen = useCuratechStore((s) => s.isCreateItemModalOpen);
+  const onClose = () => useCuratechStore.getState().setIsCreateItemModalOpen(false);
+  const createItem = useCuratechStore((s) => s.createItem);
+  const itemGroups = useCuratechStore((s) => s.itemGroups);
+  const itemCategories = useCuratechStore((s) => s.itemCategories);
+  const itemUnits = useCuratechStore((s) => s.itemUnits);
+  const createItemGroup = useCuratechStore((s) => s.createItemGroup);
+  const createItemCategory = useCuratechStore((s) => s.createItemCategory);
 
   const [name, setName] = useState('');
   const [sku, setSku] = useState('');

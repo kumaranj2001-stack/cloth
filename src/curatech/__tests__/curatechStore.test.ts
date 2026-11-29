@@ -1,10 +1,10 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { useMunimStore, INITIAL_COMPANIES, INITIAL_CUSTOMERS } from '../store/munimStore';
+import { useCuratechStore, INITIAL_COMPANIES, INITIAL_CUSTOMERS } from '../store/curatechStore';
 
-describe('Munim ERP Single-Source Double-Entry Engine & Store', () => {
+describe('Curatech ERP Single-Source Double-Entry Engine & Store', () => {
   beforeEach(() => {
     // Reset store state before each test
-    useMunimStore.setState({
+    useCuratechStore.setState({
       activeCompanyId: 'comp-kumaran',
       activeFinancialYearId: '2026 - 27',
       activeRoute: 'sales-order',
@@ -15,7 +15,7 @@ describe('Munim ERP Single-Source Double-Entry Engine & Store', () => {
   });
 
   it('initializes with Kumaran company, FY 2026-27, and default Cash Sales customer in TAMIL NADU', () => {
-    const state = useMunimStore.getState();
+    const state = useCuratechStore.getState();
     expect(state.activeCompanyId).toBe('comp-kumaran');
     expect(state.activeFinancialYearId).toBe('2026 - 27');
 
@@ -35,24 +35,24 @@ describe('Munim ERP Single-Source Double-Entry Engine & Store', () => {
   });
 
   it('switches active company and scopes customers, sales orders, and items dynamically', () => {
-    const store = useMunimStore.getState();
-    store.setActiveCompanyId('comp-munim-retail');
+    const store = useCuratechStore.getState();
+    store.setActiveCompanyId('comp-curatech-retail');
 
-    const updatedCompany = useMunimStore.getState().getActiveCompany();
-    expect(updatedCompany.name).toBe('Munim Retail Store');
+    const updatedCompany = useCuratechStore.getState().getActiveCompany();
+    expect(updatedCompany.name).toBe('Curatech Retail Store');
     expect(updatedCompany.state).toBe('MAHARASHTRA');
 
     // Scoped items should match the active company
-    const scopedItems = useMunimStore.getState().getScopedItems();
+    const scopedItems = useCuratechStore.getState().getScopedItems();
     scopedItems.forEach((it) => {
-      expect(it.companyId).toBe('comp-munim-retail');
+      expect(it.companyId).toBe('comp-curatech-retail');
     });
   });
 
   it('creates customer with opening balance and auto-generates ledger journal entry', () => {
-    const initialLedgerCount = useMunimStore.getState().ledgerEntries.length;
+    const initialLedgerCount = useCuratechStore.getState().ledgerEntries.length;
 
-    const newCustomer = useMunimStore.getState().createCustomer({
+    const newCustomer = useCuratechStore.getState().createCustomer({
       account: 'Sri Murugan Silks',
       printName: 'Sri Murugan Silks & Readymades',
       underGroup: 'Sundry Debtors',
@@ -72,7 +72,7 @@ describe('Munim ERP Single-Source Double-Entry Engine & Store', () => {
       pincode: '641604',
     });
 
-    const state = useMunimStore.getState();
+    const state = useCuratechStore.getState();
     expect(state.customers.some((c) => c.id === newCustomer.id)).toBe(true);
     // Opening balance ledger entry posted
     expect(state.ledgerEntries.length).toBe(initialLedgerCount + 1);
@@ -82,9 +82,9 @@ describe('Munim ERP Single-Source Double-Entry Engine & Store', () => {
   });
 
   it('creates sales order, deducts stock atomically, and updates customer closing balance', () => {
-    const item = useMunimStore.getState().getScopedItems()[0];
+    const item = useCuratechStore.getState().getScopedItems()[0];
     const initialStock = item.currentStock;
-    const customer = useMunimStore.getState().getScopedCustomers()[0];
+    const customer = useCuratechStore.getState().getScopedCustomers()[0];
     const initialBalance = customer.closingBalance;
 
     const quantity = 3;
@@ -94,7 +94,7 @@ describe('Munim ERP Single-Source Double-Entry Engine & Store', () => {
     const sgstAmount = (taxableAmount * (item.gstRate / 2)) / 100;
     const grandTotal = taxableAmount + cgstAmount + sgstAmount;
 
-    const newOrder = useMunimStore.getState().createSalesOrder({
+    const newOrder = useCuratechStore.getState().createSalesOrder({
       orderNumber: 'SO-2026-TEST-001',
       orderDate: '2026-04-01',
       dueDate: '2026-04-15',
@@ -131,7 +131,7 @@ describe('Munim ERP Single-Source Double-Entry Engine & Store', () => {
       status: 'Confirmed',
     });
 
-    const state = useMunimStore.getState();
+    const state = useCuratechStore.getState();
     expect(state.salesOrders.length).toBe(1);
     expect(state.salesOrders[0].id).toBe(newOrder.id);
 
@@ -145,7 +145,7 @@ describe('Munim ERP Single-Source Double-Entry Engine & Store', () => {
   });
 
   it('converts confirmed sales order to tax invoice with generated invoice number', () => {
-    const order = useMunimStore.getState().createSalesOrder({
+    const order = useCuratechStore.getState().createSalesOrder({
       orderNumber: 'SO-2026-099',
       orderDate: '2026-04-01',
       dueDate: '2026-04-15',
@@ -165,16 +165,16 @@ describe('Munim ERP Single-Source Double-Entry Engine & Store', () => {
       status: 'Confirmed',
     });
 
-    useMunimStore.getState().convertSalesOrderToInvoice(order.id);
+    useCuratechStore.getState().convertSalesOrderToInvoice(order.id);
 
-    const converted = useMunimStore.getState().salesOrders.find((o) => o.id === order.id);
+    const converted = useCuratechStore.getState().salesOrders.find((o) => o.id === order.id);
     expect(converted?.status).toBe('Converted');
     expect(converted?.convertedInvoiceNo).toBeDefined();
     expect(converted?.convertedInvoiceNo).toContain('INV-2026');
   });
 
   it('creates new item record and allows updating and deleting', () => {
-    const newItem = useMunimStore.getState().createItem({
+    const newItem = useCuratechStore.getState().createItem({
       name: 'Linen Kurta White',
       sku: 'KURTA-LIN-WHT',
       hsnSacCode: '6205',
@@ -192,9 +192,9 @@ describe('Munim ERP Single-Source Double-Entry Engine & Store', () => {
     });
 
     expect(newItem.id).toBeDefined();
-    expect(useMunimStore.getState().items.some((i) => i.id === newItem.id)).toBe(true);
+    expect(useCuratechStore.getState().items.some((i) => i.id === newItem.id)).toBe(true);
 
-    useMunimStore.getState().deleteItem(newItem.id);
-    expect(useMunimStore.getState().items.some((i) => i.id === newItem.id)).toBe(false);
+    useCuratechStore.getState().deleteItem(newItem.id);
+    expect(useCuratechStore.getState().items.some((i) => i.id === newItem.id)).toBe(false);
   });
 });

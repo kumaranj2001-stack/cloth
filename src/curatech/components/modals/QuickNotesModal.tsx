@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, ClipboardList, Plus, Trash2, CheckSquare } from 'lucide-react';
-import { useMunimStore } from '../../store/munimStore';
+import { useCuratechStore } from '../../store/curatechStore';
 
 interface NoteItem {
   id: string;
@@ -9,8 +9,8 @@ interface NoteItem {
 }
 
 export const QuickNotesModal: React.FC = () => {
-  const isOpen = useMunimStore((s) => s.isQuickNotesOpen);
-  const onClose = () => useMunimStore.getState().setIsQuickNotesOpen(false);
+  const isOpen = useCuratechStore((s) => s.isQuickNotesOpen);
+  const onClose = () => useCuratechStore.getState().setIsQuickNotesOpen(false);
 
   const [notes, setNotes] = useState<NoteItem[]>([
     { id: '1', text: 'Follow up with Kumaran Silks on overdue balance ₹25,000', done: false },

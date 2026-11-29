@@ -9,16 +9,16 @@ import {
   ArrowRight,
   Hash,
 } from 'lucide-react';
-import { useMunimStore } from '../../store/munimStore';
+import { useCuratechStore } from '../../store/curatechStore';
 
 export const GlobalSearchModal: React.FC = () => {
-  const isOpen = useMunimStore((s) => s.isGlobalSearchOpen);
-  const onClose = () => useMunimStore.getState().setIsGlobalSearchOpen(false);
-  const setActiveRoute = useMunimStore((s) => s.setActiveRoute);
+  const isOpen = useCuratechStore((s) => s.isGlobalSearchOpen);
+  const onClose = () => useCuratechStore.getState().setIsGlobalSearchOpen(false);
+  const setActiveRoute = useCuratechStore((s) => s.setActiveRoute);
 
-  const customers = useMunimStore((s) => s.getScopedCustomers());
-  const items = useMunimStore((s) => s.getScopedItems());
-  const salesOrders = useMunimStore((s) => s.getScopedSalesOrders());
+  const customers = useCuratechStore((s) => s.getScopedCustomers());
+  const items = useCuratechStore((s) => s.getScopedItems());
+  const salesOrders = useCuratechStore((s) => s.getScopedSalesOrders());
 
   const [query, setQuery] = useState('');
 
@@ -283,7 +283,7 @@ export const GlobalSearchModal: React.FC = () => {
               ↵ Select
             </span>
           </div>
-          <span className="text-gray-400">Munim Quick Finder</span>
+          <span className="text-gray-400">Curatech Quick Finder</span>
         </div>
       </div>
     </div>

@@ -1,13 +1,13 @@
 import React, { useRef } from 'react';
 import { X, Printer, Download, FileText, CheckCircle2 } from 'lucide-react';
-import { useMunimStore } from '../../store/munimStore';
+import { useCuratechStore } from '../../store/curatechStore';
 
 export const BalanceConfirmationModal: React.FC = () => {
-  const isOpen = useMunimStore((s) => s.isBalanceConfirmationOpen);
-  const onClose = () => useMunimStore.getState().setIsBalanceConfirmationOpen(false);
-  const activeCompany = useMunimStore((s) => s.getActiveCompany());
-  const customers = useMunimStore((s) => s.getScopedCustomers());
-  const activeFinancialYearId = useMunimStore((s) => s.activeFinancialYearId);
+  const isOpen = useCuratechStore((s) => s.isBalanceConfirmationOpen);
+  const onClose = () => useCuratechStore.getState().setIsBalanceConfirmationOpen(false);
+  const activeCompany = useCuratechStore((s) => s.getActiveCompany());
+  const customers = useCuratechStore((s) => s.getScopedCustomers());
+  const activeFinancialYearId = useCuratechStore((s) => s.activeFinancialYearId);
 
   const printAreaRef = useRef<HTMLDivElement>(null);
 
@@ -169,7 +169,7 @@ export const BalanceConfirmationModal: React.FC = () => {
             {/* Bottom note */}
             <div className="pt-2 flex items-center justify-between text-[10px] text-gray-400">
               <span className="flex items-center gap-1">
-                <CheckCircle2 size={12} className="text-green-600" /> Generated via Munim Cloud ERP
+                <CheckCircle2 size={12} className="text-green-600" /> Generated via Curatech Cloud ERP
               </span>
               <span>Confidential & Proprietary</span>
             </div>

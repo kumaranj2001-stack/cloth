@@ -1,7 +1,7 @@
 import React, { useEffect, useCallback } from 'react';
-import { useMunimStore } from '../../store/munimStore';
-import { MunimSidebar } from './MunimSidebar';
-import { MunimHeader } from './MunimHeader';
+import { useCuratechStore } from '../../store/curatechStore';
+import { CuratechSidebar } from './CuratechSidebar';
+import { CuratechHeader } from './CuratechHeader';
 
 // Views
 import { DashboardView } from '../views/DashboardView';
@@ -24,21 +24,21 @@ import { BalanceConfirmationModal } from '../modals/BalanceConfirmationModal';
 import { TipsModal } from '../modals/TipsModal';
 import { QuickNotesModal } from '../modals/QuickNotesModal';
 
-interface MunimShellProps {
+interface CuratechShellProps {
   onSwitchToRetailPos?: () => void;
 }
 
-export const MunimShell: React.FC<MunimShellProps> = ({ onSwitchToRetailPos }) => {
-  const activeRoute = useMunimStore((s) => s.activeRoute);
-  const setActiveRoute = useMunimStore((s) => s.setActiveRoute);
-  const isSidebarCollapsed = useMunimStore((s) => s.isSidebarCollapsed);
-  const setSidebarCollapsed = useMunimStore((s) => s.setSidebarCollapsed);
-  const toggleSidebar = useMunimStore((s) => s.toggleSidebar);
-  const setIsGlobalSearchOpen = useMunimStore((s) => s.setIsGlobalSearchOpen);
-  const setIsShortcutsModalOpen = useMunimStore((s) => s.setIsShortcutsModalOpen);
-  const setIsCreateCustomerModalOpen = useMunimStore((s) => s.setIsCreateCustomerModalOpen);
-  const setIsCreateSalesOrderModalOpen = useMunimStore((s) => s.setIsCreateSalesOrderModalOpen);
-  const setIsCreateItemModalOpen = useMunimStore((s) => s.setIsCreateItemModalOpen);
+export const CuratechShell: React.FC<CuratechShellProps> = ({ onSwitchToRetailPos }) => {
+  const activeRoute = useCuratechStore((s) => s.activeRoute);
+  const setActiveRoute = useCuratechStore((s) => s.setActiveRoute);
+  const isSidebarCollapsed = useCuratechStore((s) => s.isSidebarCollapsed);
+  const setSidebarCollapsed = useCuratechStore((s) => s.setSidebarCollapsed);
+  const toggleSidebar = useCuratechStore((s) => s.toggleSidebar);
+  const setIsGlobalSearchOpen = useCuratechStore((s) => s.setIsGlobalSearchOpen);
+  const setIsShortcutsModalOpen = useCuratechStore((s) => s.setIsShortcutsModalOpen);
+  const setIsCreateCustomerModalOpen = useCuratechStore((s) => s.setIsCreateCustomerModalOpen);
+  const setIsCreateSalesOrderModalOpen = useCuratechStore((s) => s.setIsCreateSalesOrderModalOpen);
+  const setIsCreateItemModalOpen = useCuratechStore((s) => s.setIsCreateItemModalOpen);
 
   // Global Keyboard Shortcuts handler
   const handleKeyDown = useCallback(
@@ -153,12 +153,12 @@ export const MunimShell: React.FC<MunimShellProps> = ({ onSwitchToRetailPos }) =
       )}
 
       {/* Region 1: Fixed Left Sidebar / Mobile Drawer */}
-      <MunimSidebar />
+      <CuratechSidebar />
 
       {/* Regions 2 & 3: Header and Main Workspace */}
       <div className="flex-1 flex flex-col h-screen overflow-hidden min-w-0">
         {/* Region 2: Fixed Top Header (~56px) */}
-        <MunimHeader onSwitchToRetailPos={onSwitchToRetailPos} />
+        <CuratechHeader onSwitchToRetailPos={onSwitchToRetailPos} />
 
         {/* Region 3: Flexible Main Content Workspace with rounded white card */}
         <main className="flex-1 p-2 sm:p-3 overflow-hidden bg-[#F4F6F9] min-w-0">

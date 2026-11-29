@@ -12,7 +12,7 @@ import {
   ArrowRight,
   Trash2,
 } from 'lucide-react';
-import { useMunimStore } from '../../store/munimStore';
+import { useCuratechStore } from '../../store/curatechStore';
 import { SalesOrder } from '../../types/erpTypes';
 
 export const SalesOrderView: React.FC = () => {
@@ -25,7 +25,7 @@ export const SalesOrderView: React.FC = () => {
     convertSalesOrderToInvoice,
     activeFinancialYearId,
     getActiveCompany,
-  } = useMunimStore();
+  } = useCuratechStore();
 
   const [forceEmptyStateView, setForceEmptyStateView] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -90,7 +90,7 @@ export const SalesOrderView: React.FC = () => {
       <div className="flex-1 overflow-y-auto overflow-x-hidden p-6 flex flex-col justify-between">
         {isEmpty ? (
           /* =========================================================================
-             A. AUTHENTIC SALES ORDER EMPTY STATE (as on app.themunim.com/sales-order)
+             A. AUTHENTIC SALES ORDER EMPTY STATE (Curatech Sales Order)
              ========================================================================= */
           <div className="flex-1 flex flex-col items-center justify-center my-auto text-center max-w-3xl mx-auto w-full py-4">
             {/* Flat Vector Illustration of Gray Document in Blue Inbox Tray */}
@@ -223,7 +223,7 @@ export const SalesOrderView: React.FC = () => {
 
                 {/* 3. Video Tutorial */}
                 <div
-                  onClick={() => alert('Video Tutorials: Opening Munim Academy video series.')}
+                  onClick={() => alert('Video Tutorials: Opening Curatech Academy video series.')}
                   className="flex flex-col items-center justify-center p-3 rounded-xl bg-[#FFF1F2] hover:bg-[#FFE4E6] border border-[#FECDD3] cursor-pointer transition-all hover:scale-102 group"
                 >
                   <div className="w-8 h-8 rounded-full bg-rose-500/15 text-rose-600 flex items-center justify-center mb-2">
@@ -236,7 +236,7 @@ export const SalesOrderView: React.FC = () => {
 
                 {/* 4. Email Us */}
                 <div
-                  onClick={() => window.open('mailto:support@themunim.com')}
+                  onClick={() => window.open('mailto:support@curatechapp.com')}
                   className="flex flex-col items-center justify-center p-3 rounded-xl bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] cursor-pointer transition-all hover:scale-102 group"
                 >
                   <div className="w-8 h-8 rounded-full bg-emerald-500/15 text-emerald-600 flex items-center justify-center mb-2">

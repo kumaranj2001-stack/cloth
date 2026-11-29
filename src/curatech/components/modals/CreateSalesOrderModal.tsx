@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, Plus, Trash2, ShoppingCart, CheckCircle, Calculator, Building, AlertCircle } from 'lucide-react';
-import { useMunimStore } from '../../store/munimStore';
+import { useCuratechStore } from '../../store/curatechStore';
 import { SalesOrderItem, SalesOrderStatus } from '../../types/erpTypes';
 
 export const CreateSalesOrderModal: React.FC = () => {
@@ -12,7 +12,7 @@ export const CreateSalesOrderModal: React.FC = () => {
     getScopedItems,
     getActiveCompany,
     activeFinancialYearId,
-  } = useMunimStore();
+  } = useCuratechStore();
 
   const activeCompany = getActiveCompany();
   const customers = getScopedCustomers();

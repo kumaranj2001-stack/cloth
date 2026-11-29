@@ -16,7 +16,7 @@ import {
   BarChart3,
   BookOpen,
 } from 'lucide-react';
-import { useMunimStore } from '../../store/munimStore';
+import { useCuratechStore } from '../../store/curatechStore';
 
 type ReportCategory = 'financial' | 'sales' | 'inventory' | 'gst';
 
@@ -29,12 +29,12 @@ interface ReportDefinition {
 }
 
 export const ReportsView: React.FC = () => {
-  const activeCompany = useMunimStore((s) => s.getActiveCompany());
-  const activeFinancialYearId = useMunimStore((s) => s.activeFinancialYearId);
-  const kpis = useMunimStore((s) => s.getDashboardKPIs());
-  const customers = useMunimStore((s) => s.getScopedCustomers());
-  const items = useMunimStore((s) => s.getScopedItems());
-  const salesOrders = useMunimStore((s) => s.getScopedSalesOrders());
+  const activeCompany = useCuratechStore((s) => s.getActiveCompany());
+  const activeFinancialYearId = useCuratechStore((s) => s.activeFinancialYearId);
+  const kpis = useCuratechStore((s) => s.getDashboardKPIs());
+  const customers = useCuratechStore((s) => s.getScopedCustomers());
+  const items = useCuratechStore((s) => s.getScopedItems());
+  const salesOrders = useCuratechStore((s) => s.getScopedSalesOrders());
 
   const [activeCategory, setActiveCategory] = useState<ReportCategory>('financial');
   const [selectedReportId, setSelectedReportId] = useState<string>('p-and-l');
@@ -366,8 +366,9 @@ export const ReportsView: React.FC = () => {
 
             {selectedReport.id === 'trial-balance' && (
               <div className="space-y-4">
-                <table className="w-full text-xs border border-gray-200">
-                  <thead className="bg-[#F8FAFC] border-b border-gray-200 text-gray-700">
+                <div className="overflow-x-auto border border-gray-200 rounded-lg">
+                  <table className="w-full min-w-[550px] text-xs">
+                    <thead className="bg-[#F8FAFC] border-b border-gray-200 text-gray-700">
                     <tr>
                       <th className="py-2.5 px-4 text-left">Ledger Account Name</th>
                       <th className="py-2.5 px-4 text-left">Under Group</th>
@@ -417,12 +418,13 @@ export const ReportsView: React.FC = () => {
                     </tr>
                   </tfoot>
                 </table>
+                </div>
               </div>
             )}
 
             {selectedReport.id === 'gstr-1' && (
               <div className="space-y-4">
-                <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg text-xs text-blue-800 flex items-center justify-between">
+                <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg text-xs text-blue-800 flex flex-wrap items-center justify-between gap-2">
                   <span>
                     Auto-generated GSTR-1 outward supply statement for GSTIN:{' '}
                     <strong>{activeCompany.gstin}</strong>
@@ -435,7 +437,7 @@ export const ReportsView: React.FC = () => {
                   </button>
                 </div>
 
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
                   <div className="p-3 border rounded-lg bg-gray-50">
                     <span className="text-[11px] text-gray-500 block">4A - B2B Invoices</span>
                     <span className="text-base font-bold text-gray-900">₹{(kpis.totalSales * 0.65).toFixed(2)}</span>
@@ -463,28 +465,30 @@ export const ReportsView: React.FC = () => {
                     <p className="text-xs text-gray-600 mb-4">
                       Showing real-time ledger synchronized data for {activeCompany.name} (FY {activeFinancialYearId}).
                     </p>
-                    <table className="w-full text-xs text-left">
-                      <thead>
-                        <tr className="border-b border-gray-200 text-gray-500 font-semibold">
-                          <th className="py-2">Reference</th>
-                          <th className="py-2">Entity Name</th>
-                          <th className="py-2">Category</th>
-                          <th className="py-2 text-right">Amount (₹)</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-gray-100">
-                        {customers.map((c) => (
-                          <tr key={c.id}>
-                            <td className="py-2 font-mono text-gray-500">{c.id.slice(-6).toUpperCase()}</td>
-                            <td className="py-2 font-semibold text-gray-800">{c.account}</td>
-                            <td className="py-2 text-gray-500">{c.underGroup}</td>
-                            <td className="py-2 text-right font-mono font-semibold text-gray-900">
-                              ₹{c.closingBalance.toFixed(2)} {c.closingBalanceType}
-                            </td>
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-xs text-left min-w-[500px]">
+                        <thead>
+                          <tr className="border-b border-gray-200 text-gray-500 font-semibold">
+                            <th className="py-2">Reference</th>
+                            <th className="py-2">Entity Name</th>
+                            <th className="py-2">Category</th>
+                            <th className="py-2 text-right">Amount (₹)</th>
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                        </thead>
+                        <tbody className="divide-y divide-gray-100">
+                          {customers.map((c) => (
+                            <tr key={c.id}>
+                              <td className="py-2 font-mono text-gray-500">{c.id.slice(-6).toUpperCase()}</td>
+                              <td className="py-2 font-semibold text-gray-800">{c.account}</td>
+                              <td className="py-2 text-gray-500">{c.underGroup}</td>
+                              <td className="py-2 text-right font-mono font-semibold text-gray-900">
+                                ₹{c.closingBalance.toFixed(2)} {c.closingBalanceType}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
                 </div>
               )}

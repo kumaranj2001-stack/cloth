@@ -26,10 +26,10 @@ import {
   PhoneCall,
   X,
 } from 'lucide-react';
-import { useMunimStore } from '../../store/munimStore';
+import { useCuratechStore } from '../../store/curatechStore';
 import { NavigationRoute } from '../../types/erpTypes';
 
-export const MunimSidebar: React.FC = () => {
+export const CuratechSidebar: React.FC = () => {
   const {
     isSidebarCollapsed,
     setSidebarCollapsed,
@@ -45,7 +45,7 @@ export const MunimSidebar: React.FC = () => {
     setIsLiveChatOpen,
     setIsWhatsAppModalOpen,
     isLiveChatOnline,
-  } = useMunimStore();
+  } = useCuratechStore();
 
   const handleNavClick = (route: NavigationRoute) => {
     setActiveRoute(route);
@@ -103,15 +103,15 @@ export const MunimSidebar: React.FC = () => {
           onClick={() => handleNavClick('dashboard')}
           className="flex items-center gap-2.5 cursor-pointer group"
         >
-          {/* Munim Character / Mascot Logo */}
+          {/* Curatech Character / Mascot Logo */}
           <div className="w-8 h-8 rounded-lg bg-[#1B59F8] flex items-center justify-center text-white font-bold text-base shadow-xs shadow-blue-500/20 group-hover:scale-105 transition-transform">
-            <span className="tracking-tighter">m</span>
+            <span className="tracking-tighter">c</span>
           </div>
 
           {(!isSidebarCollapsed || (typeof window !== 'undefined' && window.innerWidth < 768)) && (
             <div className="flex flex-col leading-tight">
               <span className="text-[17px] font-black tracking-tight text-[#1B59F8] font-sans">
-                munim
+                curatech
               </span>
               <span className="text-[9.5px] font-semibold text-slate-400 uppercase tracking-wider">
                 Billing & Accounting
@@ -728,7 +728,7 @@ export const MunimSidebar: React.FC = () => {
 
             {/* Download Desktop App */}
             <div
-              onClick={() => alert('Munim Desktop App installer: Available for Windows (x64) and macOS (Apple Silicon & Intel).')}
+              onClick={() => alert('Curatech Desktop App installer: Available for Windows (x64) and macOS (Apple Silicon & Intel).')}
               className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-white text-xs font-semibold text-slate-700 cursor-pointer transition-colors"
             >
               <Download className="w-3.5 h-3.5 text-slate-600" />
@@ -834,7 +834,7 @@ export const MunimSidebar: React.FC = () => {
                   e.stopPropagation();
                   setFlyoutItemMasterOpen(false);
                   const name = prompt('Enter New Item Group Name:');
-                  if (name) useMunimStore.getState().createItemGroup(name);
+                  if (name) useCuratechStore.getState().createItemGroup(name);
                 }}
                 className="w-5 h-5 rounded hover:bg-blue-200 flex items-center justify-center text-[#1B59F8]"
                 title="Create Item Group"
@@ -860,7 +860,7 @@ export const MunimSidebar: React.FC = () => {
                   e.stopPropagation();
                   setFlyoutItemMasterOpen(false);
                   const name = prompt('Enter New Item Category Name:');
-                  if (name) useMunimStore.getState().createItemCategory(name);
+                  if (name) useCuratechStore.getState().createItemCategory(name);
                 }}
                 className="w-5 h-5 rounded hover:bg-blue-200 flex items-center justify-center text-[#1B59F8]"
                 title="Create Item Category"
@@ -887,7 +887,7 @@ export const MunimSidebar: React.FC = () => {
                   setFlyoutItemMasterOpen(false);
                   const symbol = prompt('Enter Unit Symbol (e.g. PCS, MTR):');
                   if (symbol) {
-                    useMunimStore.getState().createItemUnit({
+                    useCuratechStore.getState().createItemUnit({
                       name: symbol,
                       symbol: symbol.toUpperCase(),
                       formalName: symbol,

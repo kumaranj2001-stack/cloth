@@ -4,12 +4,13 @@ import { CustomerProfile, StoreProfile, UserProfile } from '../../../../entities
 import { StoreCreditNote } from '../../../../entities/exchange/model/types';
 import { AlterationTicket } from '../../../../entities/alteration/model/types';
 import { INITIAL_CUSTOMERS, INITIAL_STORE, INITIAL_STAFF, INITIAL_ALTERATIONS, INITIAL_CREDIT_NOTES, INITIAL_VARIANTS } from './seedData';
+import { safeStorage } from '../../../lib/safeStorage';
 
 export class MockInventoryRepository implements IInventoryRepository {
   private movements: StockMovement[] = [];
 
   constructor() {
-    const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('quratech_stock_movements') : null;
+    const saved = safeStorage.getItem('quratech_stock_movements');
     if (saved) {
       try {
         this.movements = JSON.parse(saved);
@@ -20,12 +21,7 @@ export class MockInventoryRepository implements IInventoryRepository {
   }
 
   private save() {
-    if (typeof localStorage === 'undefined') return;
-    try {
-      localStorage.setItem('quratech_stock_movements', JSON.stringify(this.movements));
-    } catch {
-      // quota handling
-    }
+    safeStorage.setItem('quratech_stock_movements', JSON.stringify(this.movements));
   }
 
   async recordStockMovement(movement: Omit<StockMovement, 'id' | 'timestamp'>): Promise<StockMovement> {
@@ -61,21 +57,27 @@ export class MockCustomerRepository implements ICustomerRepository {
   private creditNotes: StoreCreditNote[];
 
   constructor() {
-    const savedCust = typeof localStorage !== 'undefined' ? localStorage.getItem('quratech_customers') : null;
-    this.customers = savedCust ? JSON.parse(savedCust) : [...INITIAL_CUSTOMERS];
-
-    const savedNotes = typeof localStorage !== 'undefined' ? localStorage.getItem('quratech_credit_notes') : null;
-    this.creditNotes = savedNotes ? JSON.parse(savedNotes) : [...INITIAL_CREDIT_NOTES];
+    let parsedCust: CustomerProfile[] | null = null;
+    let parsedNotes: StoreCreditNote[] | null = null;
+    try {
+      const savedCust = safeStorage.getItem('quratech_customers');
+      if (savedCust) parsedCust = JSON.parse(savedCust);
+    } catch {
+      parsedCust = null;
+    }
+    try {
+      const savedNotes = safeStorage.getItem('quratech_credit_notes');
+      if (savedNotes) parsedNotes = JSON.parse(savedNotes);
+    } catch {
+      parsedNotes = null;
+    }
+    this.customers = parsedCust || [...INITIAL_CUSTOMERS];
+    this.creditNotes = parsedNotes || [...INITIAL_CREDIT_NOTES];
   }
 
   private save() {
-    if (typeof localStorage === 'undefined') return;
-    try {
-      localStorage.setItem('quratech_customers', JSON.stringify(this.customers));
-      localStorage.setItem('quratech_credit_notes', JSON.stringify(this.creditNotes));
-    } catch {
-      // ignore
-    }
+    safeStorage.setItem('quratech_customers', JSON.stringify(this.customers));
+    safeStorage.setItem('quratech_credit_notes', JSON.stringify(this.creditNotes));
   }
 
   async getByPhone(phone: string): Promise<CustomerProfile | null> {
@@ -170,17 +172,18 @@ export class MockAlterationRepository implements IAlterationRepository {
   private tickets: AlterationTicket[];
 
   constructor() {
-    const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('quratech_alterations') : null;
-    this.tickets = saved ? JSON.parse(saved) : [...INITIAL_ALTERATIONS];
+    let parsedTickets: AlterationTicket[] | null = null;
+    try {
+      const saved = safeStorage.getItem('quratech_alterations');
+      if (saved) parsedTickets = JSON.parse(saved);
+    } catch {
+      parsedTickets = null;
+    }
+    this.tickets = parsedTickets || [...INITIAL_ALTERATIONS];
   }
 
   private save() {
-    if (typeof localStorage === 'undefined') return;
-    try {
-      localStorage.setItem('quratech_alterations', JSON.stringify(this.tickets));
-    } catch {
-      // ignore
-    }
+    safeStorage.setItem('quratech_alterations', JSON.stringify(this.tickets));
   }
 
   async createTicket(ticket: Omit<AlterationTicket, 'id' | 'createdAt' | 'updatedAt'>): Promise<AlterationTicket> {

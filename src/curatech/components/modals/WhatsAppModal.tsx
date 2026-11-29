@@ -1,15 +1,15 @@
 import React from 'react';
 import { X, MessageSquare, ExternalLink, QrCode, Phone, Clock } from 'lucide-react';
-import { useMunimStore } from '../../store/munimStore';
+import { useCuratechStore } from '../../store/curatechStore';
 
 export const WhatsAppModal: React.FC = () => {
-  const isOpen = useMunimStore((s) => s.isWhatsAppModalOpen);
-  const onClose = () => useMunimStore.getState().setIsWhatsAppModalOpen(false);
+  const isOpen = useCuratechStore((s) => s.isWhatsAppModalOpen);
+  const onClose = () => useCuratechStore.getState().setIsWhatsAppModalOpen(false);
 
   if (!isOpen) return null;
 
   const phone = '+91 98421 77890';
-  const waUrl = 'https://wa.me/919842177890?text=Hello%20Munim%20Support,%20I%20need%20assistance%20with%20my%20billing%20account';
+  const waUrl = 'https://wa.me/919842177890?text=Hello%20Curatech%20Support,%20I%20need%20assistance%20with%20my%20billing%20account';
 
   return (
     <div
@@ -28,7 +28,7 @@ export const WhatsAppModal: React.FC = () => {
             </div>
             <div>
               <h2 className="text-base font-bold text-white">WhatsApp Support</h2>
-              <p className="text-xs text-green-100">Direct Chat with Munim ERP Specialists</p>
+              <p className="text-xs text-green-100">Direct Chat with Curatech ERP Specialists</p>
             </div>
           </div>
           <button
@@ -50,7 +50,7 @@ export const WhatsAppModal: React.FC = () => {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-gray-900">Munim Official Support Desk</h3>
+            <h3 className="text-sm font-semibold text-gray-900">Curatech Official Support Desk</h3>
             <p className="text-xs text-gray-500 mt-0.5">
               Instant responses on billing queries, E-Way Bill sync, GST filing, and data import
             </p>

@@ -21,7 +21,7 @@ import {
   Square,
   ArrowUpDown,
 } from 'lucide-react';
-import { useMunimStore } from '../../store/munimStore';
+import { useCuratechStore } from '../../store/curatechStore';
 import { CustomerParty } from '../../types/erpTypes';
 
 export const CustomerView: React.FC = () => {
@@ -38,7 +38,7 @@ export const CustomerView: React.FC = () => {
     customerSearchQuery,
     setCustomerSearchQuery,
     customers,
-  } = useMunimStore();
+  } = useCuratechStore();
 
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [sortField, setSortField] = useState<keyof CustomerParty>('account');

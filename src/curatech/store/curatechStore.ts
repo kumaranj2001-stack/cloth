@@ -30,9 +30,9 @@ export const INITIAL_COMPANIES: Company[] = [
     trialDaysRemaining: 7,
   },
   {
-    id: 'comp-munim-retail',
-    name: 'Munim Retail Store',
-    legalName: 'Munim Multi-Brand Apparels LLP',
+    id: 'comp-curatech-retail',
+    name: 'Curatech Retail Store',
+    legalName: 'Curatech Multi-Brand Apparels LLP',
     gstin: '27AABCT3518Q1ZV',
     state: 'MAHARASHTRA',
     stateCode: '27',
@@ -40,7 +40,7 @@ export const INITIAL_COMPANIES: Company[] = [
     address: 'Shop 42, Phoenix Mills, Lower Parel, Mumbai, MH 400013',
     pincode: '400013',
     phone: '+91 98200 12345',
-    email: 'accounts@munimapp.com',
+    email: 'accounts@curatechapp.com',
     currency: '₹',
     trialDaysRemaining: 14,
   },
@@ -83,7 +83,7 @@ export const INITIAL_ITEM_UNITS: ItemUnit[] = [
 ];
 
 export const INITIAL_CUSTOMERS: CustomerParty[] = [
-  // Exact specified default customer record from app.themunim.com/customer
+  // Exact specified default customer record from Curatech Customer Master
   {
     id: 'cust-cash-sales',
     companyId: 'comp-kumaran',
@@ -302,7 +302,7 @@ export const INITIAL_ITEMS: ItemMasterRecord[] = [
   },
 ];
 
-interface MunimState {
+export interface CuratechState {
   // Scoping context
   activeCompanyId: string;
   activeFinancialYearId: FinancialYear;
@@ -403,7 +403,7 @@ interface MunimState {
   getDashboardKPIs: () => DashboardKPISummary;
 }
 
-export const useMunimStore = create<MunimState>((set, get) => ({
+export const useCuratechStore = create<CuratechState>((set, get) => ({
   activeCompanyId: 'comp-kumaran',
   activeFinancialYearId: '2026 - 27',
   activeRoute: 'sales-order', // Default to sales-order empty state or customer view as requested
@@ -421,7 +421,7 @@ export const useMunimStore = create<MunimState>((set, get) => ({
   companies: INITIAL_COMPANIES,
   customers: INITIAL_CUSTOMERS,
   items: INITIAL_ITEMS,
-  salesOrders: [], // Starts clean and empty as specified by app.themunim.com/sales-order!
+  salesOrders: [], // Starts clean and empty as specified by Curatech Sales Order workflow!
   itemGroups: INITIAL_ITEM_GROUPS,
   itemCategories: INITIAL_ITEM_CATEGORIES,
   itemUnits: INITIAL_ITEM_UNITS,
@@ -739,3 +739,6 @@ export const useMunimStore = create<MunimState>((set, get) => ({
     };
   },
 }));
+
+
+

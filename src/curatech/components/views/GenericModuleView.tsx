@@ -12,14 +12,8 @@ import {
   ShieldAlert,
   Building,
   CreditCard,
-  Layers,
-  ArrowDownLeft,
-  ArrowUpRight,
-  Repeat,
-  Sliders,
-  Settings as SettingsIcon,
 } from 'lucide-react';
-import { useMunimStore } from '../../store/munimStore';
+import { useCuratechStore } from '../../store/curatechStore';
 import { NavigationRoute } from '../../types/erpTypes';
 
 interface GenericModuleViewProps {
@@ -27,11 +21,8 @@ interface GenericModuleViewProps {
 }
 
 export const GenericModuleView: React.FC<GenericModuleViewProps> = ({ route }) => {
-  const activeCompany = useMunimStore((s) => s.getActiveCompany());
-  const activeFinancialYearId = useMunimStore((s) => s.activeFinancialYearId);
-  const setIsCreateCustomerModalOpen = useMunimStore((s) => s.setIsCreateCustomerModalOpen);
-  const setIsCreateSalesOrderModalOpen = useMunimStore((s) => s.setIsCreateSalesOrderModalOpen);
-  const setIsCreateItemModalOpen = useMunimStore((s) => s.setIsCreateItemModalOpen);
+  const activeCompany = useCuratechStore((s) => s.getActiveCompany());
+  const activeFinancialYearId = useCuratechStore((s) => s.activeFinancialYearId);
 
   const getModuleConfig = (r: NavigationRoute) => {
     switch (r) {

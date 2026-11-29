@@ -18,17 +18,16 @@ import {
   CreditCard,
   Share2,
   Sliders,
-  ExternalLink,
   ShoppingBag,
 } from 'lucide-react';
-import { useMunimStore } from '../../store/munimStore';
+import { useCuratechStore } from '../../store/curatechStore';
 import { FinancialYear } from '../../types/erpTypes';
 
-interface MunimHeaderProps {
+interface CuratechHeaderProps {
   onSwitchToRetailPos?: () => void;
 }
 
-export const MunimHeader: React.FC<MunimHeaderProps> = ({ onSwitchToRetailPos }) => {
+export const CuratechHeader: React.FC<CuratechHeaderProps> = ({ onSwitchToRetailPos }) => {
   const {
     isSidebarCollapsed,
     toggleSidebar,
@@ -49,7 +48,7 @@ export const MunimHeader: React.FC<MunimHeaderProps> = ({ onSwitchToRetailPos })
     setIsTipsModalOpen,
     setIsQuickNotesOpen,
     setActiveRoute,
-  } = useMunimStore();
+  } = useCuratechStore();
 
   const [isCompanyDropdownOpen, setIsCompanyDropdownOpen] = useState(false);
   const companyDropdownRef = useRef<HTMLDivElement>(null);
@@ -246,7 +245,7 @@ export const MunimHeader: React.FC<MunimHeaderProps> = ({ onSwitchToRetailPos })
           {isSupportDropdownOpen && (
             <div className="absolute right-0 top-full mt-1.5 w-60 bg-white rounded-xl shadow-2xl border border-[#E5E7EB] p-2 z-50 animate-flyout divide-y divide-slate-100">
               <div className="px-2 py-1.5">
-                <div className="text-xs font-bold text-slate-800">Munim Customer Support</div>
+                <div className="text-xs font-bold text-slate-800">Curatech Customer Support</div>
                 <div className="text-[11px] text-slate-500">Available Mon - Sat (9 AM - 8 PM)</div>
               </div>
 
@@ -442,7 +441,7 @@ export const MunimHeader: React.FC<MunimHeaderProps> = ({ onSwitchToRetailPos })
                 <div
                   onClick={() => {
                     setIsUserProfileDropdownOpen(false);
-                    alert('Signed out of Munim ERP session.');
+                    alert('Signed out of Curatech ERP session.');
                   }}
                   className="px-2.5 py-1.5 rounded-md hover:bg-red-50 text-red-600 flex items-center gap-2 cursor-pointer font-semibold text-xs"
                 >
