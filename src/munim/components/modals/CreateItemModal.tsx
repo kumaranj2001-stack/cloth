@@ -108,7 +108,7 @@ export const CreateItemModal: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-2 sm:p-4 animate-fadeIn"
       onClick={onClose}
     >
       <div
@@ -116,7 +116,7 @@ export const CreateItemModal: React.FC = () => {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 bg-gray-50/70">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-gray-200 bg-gray-50/70">
           <div className="flex items-center space-x-3">
             <div className="w-8 h-8 rounded-md bg-[#EDF3FF] flex items-center justify-center text-[#1B59F8]">
               <Package size={18} />
@@ -137,7 +137,7 @@ export const CreateItemModal: React.FC = () => {
         </div>
 
         {/* Modal Body */}
-        <form onSubmit={handleSubmit} className="overflow-y-auto flex-1 p-6 space-y-6">
+        <form onSubmit={handleSubmit} className="overflow-y-auto flex-1 p-4 sm:p-6 space-y-4 sm:space-y-6">
           {/* Row 1: Item Name & SKU */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="md:col-span-2">
@@ -451,7 +451,7 @@ export const CreateItemModal: React.FC = () => {
         </form>
 
         {/* Modal Footer */}
-        <div className="px-6 py-3.5 bg-gray-50 border-t border-gray-200 flex items-center justify-between">
+        <div className="px-4 sm:px-6 py-3 bg-gray-50 border-t border-gray-200 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center text-xs text-gray-500 gap-1.5">
             <HelpCircle size={14} className="text-gray-400" />
             <span>Prices are exclusive of GST. Tax applies automatically on billing.</span>

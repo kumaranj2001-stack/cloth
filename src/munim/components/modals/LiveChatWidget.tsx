@@ -58,7 +58,7 @@ export const LiveChatWidget: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 w-96 max-w-[calc(100vw-40px)] bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden flex flex-col h-[520px] animate-slideUp">
+    <div className="fixed bottom-2 right-2 sm:bottom-5 sm:right-5 z-50 w-[calc(100vw-16px)] sm:w-96 max-h-[85vh] bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden flex flex-col h-[520px] animate-slideUp">
       {/* Header */}
       <div className="bg-[#1B59F8] text-white px-4 py-3.5 flex items-center justify-between">
         <div className="flex items-center space-x-3">

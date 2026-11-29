@@ -5,7 +5,6 @@ import {
   CustomerParty,
   ItemMasterRecord,
   SalesOrder,
-  SalesOrderItem,
   LedgerEntry,
   DashboardKPISummary,
   NavigationRoute,
@@ -715,7 +714,7 @@ export const useMunimStore = create<MunimState>((set, get) => ({
   },
 
   getDashboardKPIs: () => {
-    const { salesOrders, customers, items, activeCompanyId, activeFinancialYearId } = get();
+    const { salesOrders, customers, activeCompanyId, activeFinancialYearId } = get();
     const scopedOrders = salesOrders.filter(
       (so) => so.companyId === activeCompanyId && so.financialYearId === activeFinancialYearId
     );

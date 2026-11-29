@@ -99,7 +99,7 @@ export const CustomerView: React.FC = () => {
   return (
     <div className="h-full flex flex-col bg-white rounded-xl border border-[#E5E7EB] overflow-hidden">
       {/* 1. TOP PAGE-HEADER BAR */}
-      <div className="h-14 px-5 border-b border-[#E5E7EB] flex items-center justify-between shrink-0 bg-white">
+      <div className="min-h-14 py-2 px-3 sm:px-5 border-b border-[#E5E7EB] flex flex-wrap items-center justify-between gap-2 shrink-0 bg-white">
         {/* Left-Aligned Title, Divider, Star, Help */}
         <div className="flex items-center gap-3">
           <h1 className="text-[19px] font-bold text-slate-900 tracking-tight">
@@ -135,9 +135,10 @@ export const CustomerView: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsBalanceConfirmationOpen(true)}
-            className="px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold cursor-pointer transition-colors shadow-2xs"
+            className="px-2.5 sm:px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold cursor-pointer transition-colors shadow-2xs"
           >
-            Balance Confirmation Report
+            <span className="hidden sm:inline">Balance Confirmation Report</span>
+            <span className="sm:hidden">Confirm Bal.</span>
           </button>
 
           {/* Import Button */}
@@ -385,7 +386,7 @@ export const CustomerView: React.FC = () => {
 
       {/* 3. FULL-WIDTH BORDERED DATA TABLE WITH SOFT BLUE-GRAY HEADER */}
       <div className="flex-1 overflow-auto bg-white">
-        <table className="w-full text-left text-xs border-collapse">
+        <table className="w-full min-w-[850px] text-left text-xs border-collapse">
           <thead>
             {/* Header row with soft blue-gray styling */}
             <tr className="bg-[#EDF3FF]/60 text-slate-700 text-[12px] font-bold border-b border-[#E5E7EB] sticky top-0 z-10 backdrop-blur-xs">

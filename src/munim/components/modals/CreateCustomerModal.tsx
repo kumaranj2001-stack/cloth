@@ -108,13 +108,13 @@ export const CreateCustomerModal: React.FC = () => {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 animate-modal">
       <div className="w-full max-w-2xl bg-white border border-[#E5E7EB] rounded-2xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
         {/* Header */}
-        <div className="px-6 py-4 bg-slate-50 border-b border-[#E5E7EB] flex items-center justify-between shrink-0">
+        <div className="px-4 sm:px-6 py-3 sm:py-4 bg-slate-50 border-b border-[#E5E7EB] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#1B59F8] border border-blue-200 flex items-center justify-center font-bold">
               <UserCheck className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-[17px] font-bold text-slate-900 tracking-tight">
+              <h2 className="text-[16px] sm:text-[17px] font-bold text-slate-900 tracking-tight">
                 Create Customer
               </h2>
               <p className="text-xs text-slate-500">
@@ -132,7 +132,7 @@ export const CreateCustomerModal: React.FC = () => {
         </div>
 
         {/* Scrollable Form Body */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-4 text-xs">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 text-xs">
           {formError && (
             <div className="p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
@@ -349,7 +349,7 @@ export const CreateCustomerModal: React.FC = () => {
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3 bg-slate-50 border-t border-[#E5E7EB] flex items-center justify-between shrink-0">
+        <div className="px-4 sm:px-6 py-3 bg-slate-50 border-t border-[#E5E7EB] flex flex-wrap items-center justify-between gap-2 shrink-0">
           <span className="text-[11px] text-slate-400 font-mono">
             Press Tab to cycle • Enter to submit
           </span>

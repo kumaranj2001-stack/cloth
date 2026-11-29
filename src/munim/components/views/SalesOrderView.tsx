@@ -9,13 +9,8 @@ import {
   FileText,
   Search,
   Eye,
-  FileSpreadsheet,
-  CheckCircle2,
-  Clock,
   ArrowRight,
-  MoreVertical,
   Trash2,
-  Share2,
 } from 'lucide-react';
 import { useMunimStore } from '../../store/munimStore';
 import { SalesOrder } from '../../types/erpTypes';
@@ -34,7 +29,6 @@ export const SalesOrderView: React.FC = () => {
 
   const [forceEmptyStateView, setForceEmptyStateView] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedOrder, setSelectedOrder] = useState<SalesOrder | null>(null);
 
   const activeCompany = getActiveCompany();
   const salesOrders = getScopedSalesOrders();
@@ -307,8 +301,8 @@ export const SalesOrderView: React.FC = () => {
             </div>
 
             {/* Sales Orders Table */}
-            <div className="flex-1 border border-[#E5E7EB] rounded-xl overflow-hidden bg-white">
-              <table className="w-full text-left text-xs border-collapse">
+            <div className="flex-1 border border-[#E5E7EB] rounded-xl overflow-x-auto bg-white">
+              <table className="w-full min-w-[700px] text-left text-xs border-collapse">
                 <thead>
                   <tr className="bg-[#F8FAFC] text-slate-600 uppercase text-[11px] font-bold border-b border-[#E5E7EB]">
                     <th className="py-3 px-4">Order No.</th>

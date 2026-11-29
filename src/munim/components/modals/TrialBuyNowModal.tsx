@@ -63,7 +63,7 @@ export const TrialBuyNowModal: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-2 sm:p-4 animate-fadeIn"
       onClick={onClose}
     >
       <div
@@ -71,7 +71,7 @@ export const TrialBuyNowModal: React.FC = () => {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 bg-linear-to-r from-blue-50 to-indigo-50">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-gray-200 bg-linear-to-r from-blue-50 to-indigo-50">
           <div className="flex items-center space-x-3">
             <div className="w-9 h-9 rounded-lg bg-[#1B59F8] text-white flex items-center justify-center shadow-xs">
               <Zap size={20} />
@@ -99,7 +99,7 @@ export const TrialBuyNowModal: React.FC = () => {
         </div>
 
         {/* Pricing Cards */}
-        <div className="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="p-4 sm:p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
           {plans.map((plan) => (
             <div
               key={plan.name}

@@ -51,7 +51,7 @@ export const DashboardView: React.FC = () => {
   const maxVal = Math.max(...monthlyData.map((d) => Math.max(d.sales, d.purchases)), 140000);
 
   return (
-    <div className="flex-1 overflow-y-auto p-6 space-y-6">
+    <div className="flex-1 overflow-y-auto p-3 sm:p-6 space-y-4 sm:space-y-6">
       {/* Top Header Row */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-gray-200">
         <div>
@@ -100,7 +100,7 @@ export const DashboardView: React.FC = () => {
       </div>
 
       {/* 6 Core KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4">
         {/* KPI 1: Sales */}
         <div
           onClick={() => setActiveRoute('sales-order')}

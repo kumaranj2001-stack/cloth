@@ -92,7 +92,7 @@ export const ItemMasterView: React.FC = () => {
   return (
     <div className="flex-1 flex flex-col h-full overflow-hidden bg-white">
       {/* Top Header Bar */}
-      <div className="px-6 py-3.5 border-b border-gray-200 flex items-center justify-between shrink-0 bg-white">
+      <div className="px-3 sm:px-6 py-2.5 sm:py-3.5 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2.5 shrink-0 bg-white">
         <div className="flex items-center space-x-3">
           <div className="flex items-center space-x-2">
             <Package size={18} className="text-[#1B59F8]" />
@@ -200,8 +200,8 @@ export const ItemMasterView: React.FC = () => {
       </div>
 
       {/* Main Table View */}
-      <div className="flex-1 overflow-y-auto">
-        <table className="w-full text-left text-xs border-collapse">
+      <div className="flex-1 overflow-auto">
+        <table className="w-full min-w-[850px] text-left text-xs border-collapse">
           <thead>
             <tr className="bg-[#F8FAFC] border-b border-gray-200 text-gray-600 font-semibold sticky top-0 z-10">
               <th className="py-2.5 px-4 w-10">

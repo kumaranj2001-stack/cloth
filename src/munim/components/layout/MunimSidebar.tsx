@@ -21,13 +21,10 @@ import {
   ChevronDown,
   ChevronRight,
   Plus,
-  HelpCircle,
   Building,
-  DollarSign,
   Wallet,
   PhoneCall,
-  Sparkles,
-  ExternalLink,
+  X,
 } from 'lucide-react';
 import { useMunimStore } from '../../store/munimStore';
 import { NavigationRoute } from '../../types/erpTypes';
@@ -35,6 +32,7 @@ import { NavigationRoute } from '../../types/erpTypes';
 export const MunimSidebar: React.FC = () => {
   const {
     isSidebarCollapsed,
+    setSidebarCollapsed,
     activeRoute,
     setActiveRoute,
     expandedMenus,
@@ -48,6 +46,13 @@ export const MunimSidebar: React.FC = () => {
     setIsWhatsAppModalOpen,
     isLiveChatOnline,
   } = useMunimStore();
+
+  const handleNavClick = (route: NavigationRoute) => {
+    setActiveRoute(route);
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      setSidebarCollapsed(true);
+    }
+  };
 
   const [flyoutPosition, setFlyoutPosition] = useState({ top: 0, left: 240 });
   const itemMasterRef = useRef<HTMLDivElement>(null);
@@ -86,14 +91,16 @@ export const MunimSidebar: React.FC = () => {
 
   return (
     <aside
-      className={`relative h-full flex flex-col bg-white border-r border-[#E5E7EB] transition-all duration-200 select-none z-30 ${
-        isSidebarCollapsed ? 'w-16' : 'w-[235px]'
+      className={`fixed inset-y-0 left-0 z-50 md:relative flex flex-col bg-white border-r border-[#E5E7EB] transition-all duration-200 select-none shadow-xl md:shadow-none ${
+        isSidebarCollapsed
+          ? '-translate-x-full md:translate-x-0 md:w-16'
+          : 'translate-x-0 w-[240px] md:w-[235px]'
       }`}
     >
       {/* 1. Top Brand Logo Lockup */}
-      <div className="h-14 flex items-center px-4 border-b border-[#E5E7EB] shrink-0 bg-white">
+      <div className="h-14 flex items-center justify-between px-4 border-b border-[#E5E7EB] shrink-0 bg-white">
         <div
-          onClick={() => setActiveRoute('dashboard')}
+          onClick={() => handleNavClick('dashboard')}
           className="flex items-center gap-2.5 cursor-pointer group"
         >
           {/* Munim Character / Mascot Logo */}
@@ -101,7 +108,7 @@ export const MunimSidebar: React.FC = () => {
             <span className="tracking-tighter">m</span>
           </div>
 
-          {!isSidebarCollapsed && (
+          {(!isSidebarCollapsed || (typeof window !== 'undefined' && window.innerWidth < 768)) && (
             <div className="flex flex-col leading-tight">
               <span className="text-[17px] font-black tracking-tight text-[#1B59F8] font-sans">
                 munim
@@ -112,6 +119,16 @@ export const MunimSidebar: React.FC = () => {
             </div>
           )}
         </div>
+
+        {/* Mobile Close Button */}
+        <button
+          type="button"
+          onClick={() => setSidebarCollapsed(true)}
+          className="p-1.5 text-gray-400 hover:text-gray-700 md:hidden rounded-md cursor-pointer"
+          title="Close Sidebar Menu"
+        >
+          <X size={18} />
+        </button>
       </div>
 
       {/* 2. Middle Scrollable Categorized Navigation Tree */}
@@ -120,7 +137,7 @@ export const MunimSidebar: React.FC = () => {
         <div>
           <button
             type="button"
-            onClick={() => setActiveRoute('dashboard')}
+            onClick={() => handleNavClick('dashboard')}
             className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] font-medium transition-colors cursor-pointer ${
               activeRoute === 'dashboard'
                 ? 'bg-[#EDF3FF] text-[#1B59F8] font-semibold'
@@ -145,7 +162,7 @@ export const MunimSidebar: React.FC = () => {
           <div className="group">
             <button
               type="button"
-              onClick={() => setActiveRoute('account-master')}
+              onClick={() => handleNavClick('account-master')}
               className={`w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-[13px] font-medium cursor-pointer transition-colors ${
                 activeRoute === 'account-master'
                   ? 'bg-[#EDF3FF] text-[#1B59F8] font-semibold'
@@ -168,7 +185,7 @@ export const MunimSidebar: React.FC = () => {
               type="button"
               onClick={() => {
                 if (isSidebarCollapsed) {
-                  setActiveRoute('customer');
+                  handleNavClick('customer');
                 } else {
                   toggleSubmenu('party');
                 }
@@ -209,7 +226,7 @@ export const MunimSidebar: React.FC = () => {
               <div className="pl-9 pr-2 py-0.5 space-y-0.5 border-l border-slate-100 ml-5">
                 <button
                   type="button"
-                  onClick={() => setActiveRoute('customer')}
+                  onClick={() => handleNavClick('customer')}
                   className={`w-full flex items-center justify-between px-2 py-1.5 rounded-md text-[12.5px] cursor-pointer transition-colors ${
                     activeRoute === 'customer'
                       ? 'text-[#1B59F8] font-bold bg-[#EDF3FF]/70'
@@ -231,7 +248,7 @@ export const MunimSidebar: React.FC = () => {
 
                 <button
                   type="button"
-                  onClick={() => setActiveRoute('vendor')}
+                  onClick={() => handleNavClick('vendor')}
                   className={`w-full flex items-center justify-between px-2 py-1.5 rounded-md text-[12.5px] cursor-pointer transition-colors ${
                     activeRoute === 'vendor'
                       ? 'text-[#1B59F8] font-bold bg-[#EDF3FF]/70'
@@ -254,7 +271,7 @@ export const MunimSidebar: React.FC = () => {
             <button
               type="button"
               onClick={() => {
-                setActiveRoute('item-master');
+                handleNavClick('item-master');
                 setFlyoutItemMasterOpen(!flyoutItemMasterOpen);
               }}
               className={`w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-[13px] font-medium cursor-pointer transition-colors ${
@@ -300,7 +317,7 @@ export const MunimSidebar: React.FC = () => {
               type="button"
               onClick={() => {
                 if (isSidebarCollapsed) {
-                  setActiveRoute('sales-order');
+                  handleNavClick('sales-order');
                 } else {
                   toggleSubmenu('sales');
                 }
@@ -341,7 +358,7 @@ export const MunimSidebar: React.FC = () => {
               <div className="pl-9 pr-2 py-0.5 space-y-0.5 border-l border-slate-100 ml-5">
                 <button
                   type="button"
-                  onClick={() => setActiveRoute('sales-order')}
+                  onClick={() => handleNavClick('sales-order')}
                   className={`w-full flex items-center justify-between px-2 py-1.5 rounded-md text-[12.5px] cursor-pointer transition-colors ${
                     activeRoute === 'sales-order'
                       ? 'text-[#1B59F8] font-bold bg-[#EDF3FF]/70'
@@ -363,7 +380,7 @@ export const MunimSidebar: React.FC = () => {
 
                 <button
                   type="button"
-                  onClick={() => setActiveRoute('sales-invoice')}
+                  onClick={() => handleNavClick('sales-invoice')}
                   className={`w-full flex items-center justify-between px-2 py-1.5 rounded-md text-[12.5px] cursor-pointer transition-colors ${
                     activeRoute === 'sales-invoice'
                       ? 'text-[#1B59F8] font-bold bg-[#EDF3FF]/70'
@@ -375,7 +392,7 @@ export const MunimSidebar: React.FC = () => {
 
                 <button
                   type="button"
-                  onClick={() => setActiveRoute('quotation')}
+                  onClick={() => handleNavClick('quotation')}
                   className={`w-full flex items-center justify-between px-2 py-1.5 rounded-md text-[12.5px] cursor-pointer transition-colors ${
                     activeRoute === 'quotation'
                       ? 'text-[#1B59F8] font-bold bg-[#EDF3FF]/70'
@@ -387,7 +404,7 @@ export const MunimSidebar: React.FC = () => {
 
                 <button
                   type="button"
-                  onClick={() => setActiveRoute('delivery-challan')}
+                  onClick={() => handleNavClick('delivery-challan')}
                   className={`w-full flex items-center justify-between px-2 py-1.5 rounded-md text-[12.5px] cursor-pointer transition-colors ${
                     activeRoute === 'delivery-challan'
                       ? 'text-[#1B59F8] font-bold bg-[#EDF3FF]/70'
@@ -399,7 +416,7 @@ export const MunimSidebar: React.FC = () => {
 
                 <button
                   type="button"
-                  onClick={() => setActiveRoute('sales-return')}
+                  onClick={() => handleNavClick('sales-return')}
                   className={`w-full flex items-center justify-between px-2 py-1.5 rounded-md text-[12.5px] cursor-pointer transition-colors ${
                     activeRoute === 'sales-return'
                       ? 'text-[#1B59F8] font-bold bg-[#EDF3FF]/70'
@@ -416,7 +433,7 @@ export const MunimSidebar: React.FC = () => {
           <div className="space-y-0.5">
             <button
               type="button"
-              onClick={() => setActiveRoute('purchase-bill')}
+              onClick={() => handleNavClick('purchase-bill')}
               className={`w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-[13px] font-medium cursor-pointer transition-colors ${
                 activeRoute === 'purchase-bill' || activeRoute === 'purchase-order'
                   ? 'bg-[#EDF3FF] text-[#1B59F8] font-semibold'
@@ -437,7 +454,7 @@ export const MunimSidebar: React.FC = () => {
           <div>
             <button
               type="button"
-              onClick={() => setActiveRoute('expenses')}
+              onClick={() => handleNavClick('expenses')}
               className={`w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-[13px] font-medium cursor-pointer transition-colors ${
                 activeRoute === 'expenses'
                   ? 'bg-[#EDF3FF] text-[#1B59F8] font-semibold'
@@ -452,7 +469,7 @@ export const MunimSidebar: React.FC = () => {
                 <div
                   onClick={(e) => {
                     e.stopPropagation();
-                    setActiveRoute('expenses');
+                    handleNavClick('expenses');
                   }}
                   className="p-0.5 rounded hover:bg-blue-100 text-[#1B59F8]"
                   title="Add Expense"
@@ -475,7 +492,7 @@ export const MunimSidebar: React.FC = () => {
           {/* Receipt */}
           <button
             type="button"
-            onClick={() => setActiveRoute('receipt')}
+            onClick={() => handleNavClick('receipt')}
             className={`w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-[13px] font-medium cursor-pointer transition-colors ${
               activeRoute === 'receipt'
                 ? 'bg-[#EDF3FF] text-[#1B59F8] font-semibold'
@@ -494,7 +511,7 @@ export const MunimSidebar: React.FC = () => {
           {/* Payment */}
           <button
             type="button"
-            onClick={() => setActiveRoute('payment')}
+            onClick={() => handleNavClick('payment')}
             className={`w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-[13px] font-medium cursor-pointer transition-colors ${
               activeRoute === 'payment'
                 ? 'bg-[#EDF3FF] text-[#1B59F8] font-semibold'
@@ -513,7 +530,7 @@ export const MunimSidebar: React.FC = () => {
           {/* Contra Entry */}
           <button
             type="button"
-            onClick={() => setActiveRoute('contra')}
+            onClick={() => handleNavClick('contra')}
             className={`w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-[13px] font-medium cursor-pointer transition-colors ${
               activeRoute === 'contra'
                 ? 'bg-[#EDF3FF] text-[#1B59F8] font-semibold'
@@ -532,7 +549,7 @@ export const MunimSidebar: React.FC = () => {
           {/* Bank Reconciliation */}
           <button
             type="button"
-            onClick={() => setActiveRoute('bank-recon')}
+            onClick={() => handleNavClick('bank-recon')}
             className={`w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-[13px] font-medium cursor-pointer transition-colors ${
               activeRoute === 'bank-recon'
                 ? 'bg-[#EDF3FF] text-[#1B59F8] font-semibold'
@@ -548,7 +565,7 @@ export const MunimSidebar: React.FC = () => {
           {/* Journal Voucher */}
           <button
             type="button"
-            onClick={() => setActiveRoute('journal')}
+            onClick={() => handleNavClick('journal')}
             className={`w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-[13px] font-medium cursor-pointer transition-colors ${
               activeRoute === 'journal'
                 ? 'bg-[#EDF3FF] text-[#1B59F8] font-semibold'
@@ -576,7 +593,7 @@ export const MunimSidebar: React.FC = () => {
           {/* Reports */}
           <button
             type="button"
-            onClick={() => setActiveRoute('reports')}
+            onClick={() => handleNavClick('reports')}
             className={`w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-[13px] font-medium cursor-pointer transition-colors ${
               activeRoute === 'reports'
                 ? 'bg-[#EDF3FF] text-[#1B59F8] font-semibold'
@@ -606,7 +623,7 @@ export const MunimSidebar: React.FC = () => {
           {/* Stock Adjustment */}
           <button
             type="button"
-            onClick={() => setActiveRoute('stock-adjustment')}
+            onClick={() => handleNavClick('stock-adjustment')}
             className={`w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-[13px] font-medium cursor-pointer transition-colors ${
               activeRoute === 'stock-adjustment'
                 ? 'bg-[#EDF3FF] text-[#1B59F8] font-semibold'
@@ -623,7 +640,7 @@ export const MunimSidebar: React.FC = () => {
           {/* Stock Journal */}
           <button
             type="button"
-            onClick={() => setActiveRoute('stock-journal')}
+            onClick={() => handleNavClick('stock-journal')}
             className={`w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-[13px] font-medium cursor-pointer transition-colors ${
               activeRoute === 'stock-journal'
                 ? 'bg-[#EDF3FF] text-[#1B59F8] font-semibold'
@@ -640,7 +657,7 @@ export const MunimSidebar: React.FC = () => {
           {/* Job Work */}
           <button
             type="button"
-            onClick={() => setActiveRoute('job-work')}
+            onClick={() => handleNavClick('job-work')}
             className={`w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-[13px] font-medium cursor-pointer transition-colors ${
               activeRoute === 'job-work'
                 ? 'bg-[#EDF3FF] text-[#1B59F8] font-semibold'
@@ -697,7 +714,7 @@ export const MunimSidebar: React.FC = () => {
 
             {/* Try GST Filing */}
             <div
-              onClick={() => setActiveRoute('gst-filing')}
+              onClick={() => handleNavClick('gst-filing')}
               className="flex items-center justify-between px-2 py-1.5 rounded-lg hover:bg-white text-xs font-semibold text-slate-700 cursor-pointer transition-colors"
             >
               <div className="flex items-center gap-2">
@@ -720,7 +737,7 @@ export const MunimSidebar: React.FC = () => {
 
             {/* Settings */}
             <div
-              onClick={() => setActiveRoute('settings')}
+              onClick={() => handleNavClick('settings')}
               className={`flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-white text-xs font-semibold cursor-pointer transition-colors ${
                 activeRoute === 'settings' ? 'text-[#1B59F8] bg-white' : 'text-slate-700'
               }`}
@@ -750,7 +767,7 @@ export const MunimSidebar: React.FC = () => {
             </button>
             <button
               type="button"
-              onClick={() => setActiveRoute('settings')}
+              onClick={() => handleNavClick('settings')}
               className="p-2 rounded-lg hover:bg-slate-100 text-slate-600"
               title="Settings"
             >
@@ -778,7 +795,7 @@ export const MunimSidebar: React.FC = () => {
             {/* Item + */}
             <div
               onClick={() => {
-                setActiveRoute('item-master');
+                handleNavClick('item-master');
                 setFlyoutItemMasterOpen(false);
               }}
               className="flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-[#EDF3FF] text-[13px] text-slate-700 hover:text-[#1B59F8] font-medium cursor-pointer transition-colors group"
@@ -803,7 +820,7 @@ export const MunimSidebar: React.FC = () => {
             {/* Item Group + */}
             <div
               onClick={() => {
-                setActiveRoute('item-group');
+                handleNavClick('item-group');
                 setFlyoutItemMasterOpen(false);
               }}
               className="flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-[#EDF3FF] text-[13px] text-slate-700 hover:text-[#1B59F8] font-medium cursor-pointer transition-colors group"
@@ -829,7 +846,7 @@ export const MunimSidebar: React.FC = () => {
             {/* Item Category + */}
             <div
               onClick={() => {
-                setActiveRoute('item-category');
+                handleNavClick('item-category');
                 setFlyoutItemMasterOpen(false);
               }}
               className="flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-[#EDF3FF] text-[13px] text-slate-700 hover:text-[#1B59F8] font-medium cursor-pointer transition-colors group"
@@ -855,7 +872,7 @@ export const MunimSidebar: React.FC = () => {
             {/* Unit + */}
             <div
               onClick={() => {
-                setActiveRoute('item-unit');
+                handleNavClick('item-unit');
                 setFlyoutItemMasterOpen(false);
               }}
               className="flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-[#EDF3FF] text-[13px] text-slate-700 hover:text-[#1B59F8] font-medium cursor-pointer transition-colors group"

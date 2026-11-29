@@ -302,7 +302,7 @@ export const CreateSalesOrderModal: React.FC = () => {
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs border-collapse">
+              <table className="w-full min-w-[650px] text-left text-xs border-collapse">
                 <thead>
                   <tr className="bg-slate-50 text-slate-600 uppercase text-[10px] font-bold border-b border-slate-200">
                     <th className="py-2.5 px-3">Item Details</th>

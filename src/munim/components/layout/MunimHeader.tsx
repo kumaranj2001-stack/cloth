@@ -78,14 +78,14 @@ export const MunimHeader: React.FC<MunimHeaderProps> = ({ onSwitchToRetailPos })
   const FINANCIAL_YEARS: FinancialYear[] = ['2026 - 27', '2025 - 26', '2024 - 25'];
 
   return (
-    <header className="h-14 bg-white border-b border-[#E5E7EB] px-4 flex items-center justify-between select-none z-20 shrink-0">
+    <header className="h-14 bg-white border-b border-[#E5E7EB] px-2.5 sm:px-4 flex items-center justify-between select-none z-20 shrink-0 min-w-0">
       {/* LEFT-ALIGNED CONTROLS */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
         {/* 1. Sidebar collapse/expand toggle */}
         <button
           type="button"
           onClick={toggleSidebar}
-          className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
+          className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
           title={isSidebarCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
         >
           <Menu className="w-5 h-5" />
@@ -95,33 +95,33 @@ export const MunimHeader: React.FC<MunimHeaderProps> = ({ onSwitchToRetailPos })
         <button
           type="button"
           onClick={() => setActiveRoute('sales-order')}
-          className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
+          className="hidden sm:inline-flex p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
           title="Recent Documents & Quick Activity"
         >
           <FileText className="w-4 h-4" />
         </button>
 
         {/* Separator Divider */}
-        <div className="h-5 w-px bg-slate-200" />
+        <div className="hidden sm:block h-5 w-px bg-slate-200" />
 
         {/* 3. Multi-Company & Financial Year Switcher Dropdown */}
-        <div ref={companyDropdownRef} className="relative">
+        <div ref={companyDropdownRef} className="relative min-w-0">
           <button
             type="button"
             onClick={() => setIsCompanyDropdownOpen(!isCompanyDropdownOpen)}
-            className="flex items-center gap-2 px-2.5 py-1 rounded-lg hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-all cursor-pointer group"
+            className="flex items-center gap-1 sm:gap-2 px-1.5 sm:px-2.5 py-1 rounded-lg hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-all cursor-pointer group min-w-0"
           >
             {/* Financial Year Pill Badge */}
-            <span className="text-[11px] font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 group-hover:border-slate-300">
+            <span className="text-[10px] sm:text-[11px] font-bold font-mono px-1.5 sm:px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 group-hover:border-slate-300 shrink-0">
               {activeFinancialYearId}
             </span>
 
             {/* Workspace / Company Name */}
-            <span className="text-[13.5px] font-bold text-slate-800 tracking-tight">
+            <span className="text-xs sm:text-[13.5px] font-bold text-slate-800 tracking-tight truncate max-w-[80px] xs:max-w-[120px] sm:max-w-none">
               {activeCompany.name}
             </span>
 
-            <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-600 transition-transform" />
+            <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-600 transition-transform shrink-0" />
           </button>
 
           {/* Company & Financial Year Dropdown Menu */}
@@ -302,10 +302,10 @@ export const MunimHeader: React.FC<MunimHeaderProps> = ({ onSwitchToRetailPos })
         )}
 
         {/* Separator Divider */}
-        <div className="h-5 w-px bg-slate-200 mx-0.5" />
+        <div className="hidden sm:block h-5 w-px bg-slate-200 mx-0.5" />
 
         {/* Icon Cluster: Lightbulb, Clipboard, Keyboard */}
-        <div className="flex items-center gap-1">
+        <div className="hidden sm:flex items-center gap-1">
           {/* Lightbulb (Tips/Product Updates) */}
           <button
             type="button"

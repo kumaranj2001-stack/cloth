@@ -39,6 +39,7 @@ export const ReportsView: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<ReportCategory>('financial');
   const [selectedReportId, setSelectedReportId] = useState<string>('p-and-l');
   const [searchQuery, setSearchQuery] = useState('');
+  const [mobileTab, setMobileTab] = useState<'index' | 'preview'>('preview');
 
   const reportDefinitions: ReportDefinition[] = [
     // Financial Statements
@@ -114,10 +115,40 @@ export const ReportsView: React.FC = () => {
         </div>
       </div>
 
+      {/* Mobile Tab Switcher */}
+      <div className="flex md:hidden bg-gray-100 p-1 border-b border-gray-200 text-xs shrink-0">
+        <button
+          type="button"
+          onClick={() => setMobileTab('index')}
+          className={`flex-1 py-1.5 rounded-md text-center font-semibold transition-colors ${
+            mobileTab === 'index'
+              ? 'bg-white text-[#1B59F8] shadow-2xs'
+              : 'text-gray-600 hover:text-gray-900'
+          }`}
+        >
+          Browse Reports ({filteredReports.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobileTab('preview')}
+          className={`flex-1 py-1.5 rounded-md text-center font-semibold transition-colors ${
+            mobileTab === 'preview'
+              ? 'bg-white text-[#1B59F8] shadow-2xs'
+              : 'text-gray-600 hover:text-gray-900'
+          }`}
+        >
+          View Statement
+        </button>
+      </div>
+
       {/* Main Container: 2 Panes (Left report index, Right live preview) */}
-      <div className="flex-1 flex overflow-hidden p-4 gap-4">
-        {/* Left Pane: Report Selector (w-80) */}
-        <div className="w-80 bg-white rounded-xl border border-gray-200 shadow-2xs flex flex-col overflow-hidden shrink-0">
+      <div className="flex-1 flex overflow-hidden p-2.5 sm:p-4 gap-3 sm:gap-4">
+        {/* Left Pane: Report Selector */}
+        <div
+          className={`w-full md:w-80 bg-white rounded-xl border border-gray-200 shadow-2xs flex-col overflow-hidden shrink-0 ${
+            mobileTab === 'preview' ? 'hidden md:flex' : 'flex'
+          }`}
+        >
           {/* Category Tabs */}
           <div className="p-3 border-b border-gray-200 bg-gray-50/70 grid grid-cols-2 gap-1 text-xs">
             <button
@@ -183,7 +214,10 @@ export const ReportsView: React.FC = () => {
               return (
                 <div
                   key={rep.id}
-                  onClick={() => setSelectedReportId(rep.id)}
+                  onClick={() => {
+                    setSelectedReportId(rep.id);
+                    setMobileTab('preview');
+                  }}
                   className={`p-2.5 rounded-lg cursor-pointer transition-colors ${
                     isSelected
                       ? 'bg-[#EDF3FF] border border-[#1B59F8]/20'
@@ -220,7 +254,11 @@ export const ReportsView: React.FC = () => {
         </div>
 
         {/* Right Pane: Live Report Content View */}
-        <div className="flex-1 bg-white rounded-xl border border-gray-200 shadow-2xs flex flex-col overflow-hidden">
+        <div
+          className={`flex-1 bg-white rounded-xl border border-gray-200 shadow-2xs flex-col overflow-hidden min-w-0 ${
+            mobileTab === 'index' ? 'hidden md:flex' : 'flex'
+          }`}
+        >
           {/* Sub Header for the active report */}
           <div className="px-6 py-3.5 border-b border-gray-200 bg-gray-50/50 flex items-center justify-between">
             <div>

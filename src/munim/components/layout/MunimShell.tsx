@@ -31,6 +31,8 @@ interface MunimShellProps {
 export const MunimShell: React.FC<MunimShellProps> = ({ onSwitchToRetailPos }) => {
   const activeRoute = useMunimStore((s) => s.activeRoute);
   const setActiveRoute = useMunimStore((s) => s.setActiveRoute);
+  const isSidebarCollapsed = useMunimStore((s) => s.isSidebarCollapsed);
+  const setSidebarCollapsed = useMunimStore((s) => s.setSidebarCollapsed);
   const toggleSidebar = useMunimStore((s) => s.toggleSidebar);
   const setIsGlobalSearchOpen = useMunimStore((s) => s.setIsGlobalSearchOpen);
   const setIsShortcutsModalOpen = useMunimStore((s) => s.setIsShortcutsModalOpen);
@@ -108,6 +110,20 @@ export const MunimShell: React.FC<MunimShellProps> = ({ onSwitchToRetailPos }) =
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [handleKeyDown]);
 
+  // Mobile viewport auto-collapse on small screens
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      setSidebarCollapsed(true);
+    }
+    const handleResize = () => {
+      if (window.innerWidth < 768) {
+        setSidebarCollapsed(true);
+      }
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [setSidebarCollapsed]);
+
   // Render view depending on active route
   const renderView = () => {
     switch (activeRoute) {
@@ -128,17 +144,25 @@ export const MunimShell: React.FC<MunimShellProps> = ({ onSwitchToRetailPos }) =
 
   return (
     <div className="w-screen h-screen overflow-hidden flex bg-[#F4F6F9] font-sans antialiased text-gray-800 select-none">
-      {/* Region 1: Fixed Left Sidebar */}
+      {/* Mobile Drawer Backdrop */}
+      {!isSidebarCollapsed && (
+        <div
+          className="fixed inset-0 bg-black/40 backdrop-blur-xs z-40 md:hidden animate-fadeIn"
+          onClick={() => setSidebarCollapsed(true)}
+        />
+      )}
+
+      {/* Region 1: Fixed Left Sidebar / Mobile Drawer */}
       <MunimSidebar />
 
       {/* Regions 2 & 3: Header and Main Workspace */}
-      <div className="flex-1 flex flex-col h-screen overflow-hidden">
+      <div className="flex-1 flex flex-col h-screen overflow-hidden min-w-0">
         {/* Region 2: Fixed Top Header (~56px) */}
         <MunimHeader onSwitchToRetailPos={onSwitchToRetailPos} />
 
         {/* Region 3: Flexible Main Content Workspace with rounded white card */}
-        <main className="flex-1 p-3 overflow-hidden bg-[#F4F6F9]">
-          <div className="h-full w-full bg-white rounded-xl border border-[#E5E7EB] shadow-xs flex flex-col overflow-hidden relative">
+        <main className="flex-1 p-2 sm:p-3 overflow-hidden bg-[#F4F6F9] min-w-0">
+          <div className="h-full w-full bg-white rounded-lg sm:rounded-xl border border-[#E5E7EB] shadow-xs flex flex-col overflow-hidden relative min-w-0">
             {renderView()}
           </div>
         </main>

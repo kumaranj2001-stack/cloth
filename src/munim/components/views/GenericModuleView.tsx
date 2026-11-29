@@ -257,7 +257,7 @@ export const GenericModuleView: React.FC<GenericModuleViewProps> = ({ route }) =
   return (
     <div className="flex-1 flex flex-col h-full overflow-hidden bg-white">
       {/* Top Header */}
-      <div className="px-6 py-4 border-b border-gray-200 flex flex-wrap items-center justify-between gap-3 shrink-0 bg-white">
+      <div className="px-3 sm:px-6 py-3 sm:py-4 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2.5 shrink-0 bg-white">
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-base font-bold text-gray-900">{config.title}</h1>
@@ -291,7 +291,7 @@ export const GenericModuleView: React.FC<GenericModuleViewProps> = ({ route }) =
       </div>
 
       {/* KPI Cards Row */}
-      <div className="px-6 py-3 bg-[#F8FAFC] border-b border-gray-200 grid grid-cols-1 md:grid-cols-3 gap-4 shrink-0">
+      <div className="px-3 sm:px-6 py-2.5 sm:py-3 bg-[#F8FAFC] border-b border-gray-200 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4 shrink-0">
         {config.kpis.map((kpi, idx) => (
           <div key={idx} className="bg-white p-3 rounded-lg border border-gray-200 shadow-2xs">
             <span className="text-[11px] text-gray-500 font-medium block">{kpi.label}</span>
@@ -301,7 +301,7 @@ export const GenericModuleView: React.FC<GenericModuleViewProps> = ({ route }) =
       </div>
 
       {/* Main Records List */}
-      <div className="flex-1 overflow-y-auto p-6">
+      <div className="flex-1 overflow-y-auto p-3 sm:p-6">
         <div className="border border-gray-200 rounded-xl overflow-hidden shadow-2xs">
           <div className="px-4 py-3 bg-gray-50/80 border-b border-gray-200 flex items-center justify-between text-xs font-semibold text-gray-600">
             <span>Register & Log Details</span>
@@ -330,7 +330,7 @@ export const GenericModuleView: React.FC<GenericModuleViewProps> = ({ route }) =
       </div>
 
       {/* Footer bar */}
-      <div className="px-6 py-2.5 bg-gray-50 border-t border-gray-200 flex items-center justify-between text-xs text-gray-500 shrink-0">
+      <div className="px-3 sm:px-6 py-2 sm:py-2.5 bg-gray-50 border-t border-gray-200 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500 shrink-0">
         <div>
           Showing {config.records.length} Records • Scoped to {activeCompany.name}
         </div>
