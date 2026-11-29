@@ -60,17 +60,19 @@ export const ManualSearchModal: React.FC<ManualSearchModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-      <div className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-xl overflow-hidden shadow-2xl flex flex-col max-h-[85vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+      <div className="w-full max-w-2xl bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[85vh]">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-3.5 bg-slate-800 border-b border-slate-700">
+        <div className="flex items-center justify-between px-5 py-3.5 bg-slate-50 border-b border-slate-200">
           <div className="flex items-center gap-2.5">
-            <Search className="w-5 h-5 text-indigo-400" />
+            <div className="w-8 h-8 rounded-lg bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600">
+              <Search className="w-4 h-4" />
+            </div>
             <div>
-              <h3 className="font-semibold text-slate-100 text-sm">
+              <h3 className="font-bold text-slate-800 text-sm">
                 {isDamagedTagFlow ? 'Damaged / Unrecognized Tag - Manual Lookup' : 'Global Apparel Catalog Search (F2)'}
               </h3>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-slate-500">
                 Type style name, SKU, color, size, or HSN code. Use ↑ ↓ and Enter to select.
               </p>
             </div>
@@ -78,21 +80,21 @@ export const ManualSearchModal: React.FC<ManualSearchModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-300"
+            className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {isDamagedTagFlow && (
-          <div className="bg-amber-500/10 border-b border-amber-500/20 px-5 py-2 flex items-center gap-2 text-xs text-amber-300">
-            <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+          <div className="bg-amber-50 border-b border-amber-200 px-5 py-2 flex items-center gap-2 text-xs text-amber-800 font-medium">
+            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
             <span>The scanned barcode could not be recognized. Select the matching garment below to add to cart.</span>
           </div>
         )}
 
         {/* Search input */}
-        <div className="p-4 border-b border-slate-800 bg-slate-900/50">
+        <div className="p-4 border-b border-slate-200 bg-white">
           <div className="relative">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
             <input
@@ -105,16 +107,16 @@ export const ManualSearchModal: React.FC<ManualSearchModalProps> = ({
                 search(e.target.value);
               }}
               onKeyDown={handleKeyDown}
-              className="w-full bg-slate-800 border border-slate-700 focus:border-indigo-500 rounded-lg pl-10 pr-4 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none"
+              className="w-full bg-slate-50 border border-slate-300 focus:border-indigo-500 rounded-lg pl-10 pr-4 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
             />
           </div>
         </div>
 
         {/* Results List */}
-        <div className="flex-1 overflow-y-auto p-3 space-y-1.5 divide-y divide-slate-800/40">
+        <div className="flex-1 overflow-y-auto p-3 space-y-1.5 divide-y divide-slate-100 bg-white">
           {results.length === 0 ? (
-            <div className="py-12 text-center text-slate-500 text-sm flex flex-col items-center gap-2">
-              <Package className="w-8 h-8 text-slate-600" />
+            <div className="py-12 text-center text-slate-400 text-sm flex flex-col items-center gap-2">
+              <Package className="w-8 h-8 text-slate-300" />
               <span>No matching apparel items found in catalog.</span>
             </div>
           ) : (
@@ -131,63 +133,47 @@ export const ManualSearchModal: React.FC<ManualSearchModalProps> = ({
                     onClose();
                   }}
                   onMouseEnter={() => setSelectedIndex(idx)}
-                  className={`p-3 rounded-lg cursor-pointer transition-colors flex items-center justify-between ${
-                    isSelected ? 'bg-indigo-600/20 border border-indigo-500/50' : 'hover:bg-slate-800/60 border border-transparent'
+                  className={`p-3 rounded-xl cursor-pointer transition-colors flex items-center justify-between ${
+                    isSelected ? 'bg-indigo-50/80 border border-indigo-200' : 'hover:bg-slate-50 border border-transparent'
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <div
-                      className="w-4 h-4 rounded-full border border-slate-600 shrink-0"
+                      className="w-4 h-4 rounded-full border border-slate-300 shrink-0"
                       style={{ backgroundColor: variant.colorHex }}
                       title={variant.color}
                     />
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-slate-100 text-sm">{variant.styleName}</span>
-                        <span className="text-xs text-indigo-300 font-mono bg-indigo-950/60 px-1.5 py-0.5 rounded border border-indigo-800">
+                        <span className="font-bold text-slate-900 text-sm">{variant.styleName}</span>
+                        <span className="text-xs text-indigo-700 font-mono bg-indigo-50 px-1.5 py-0.5 rounded border border-indigo-200">
                           {variant.sku}
                         </span>
-                        <span className="text-[11px] text-slate-400 bg-slate-800 px-1.5 py-0.2 rounded">
+                        <span className="text-[11px] text-slate-500 bg-slate-100 px-1.5 py-0.2 rounded border border-slate-200">
                           HSN: {variant.hsnCode}
                         </span>
                       </div>
-                      <div className="text-xs text-slate-400 mt-0.5 flex gap-3">
-                        <span>Brand: <strong className="text-slate-300">{variant.brand}</strong></span>
-                        <span>Size: <strong className="text-slate-200">{variant.size}</strong></span>
-                        <span>Color: <strong className="text-slate-200">{variant.color}</strong></span>
-                        <span>Fit: <strong className="text-slate-200">{variant.fit}</strong></span>
+                      <div className="text-xs text-slate-500 mt-0.5 flex gap-3">
+                        <span>Brand: <strong className="text-slate-700">{variant.brand}</strong></span>
+                        <span>Size: <strong className="text-slate-800">{variant.size}</strong></span>
+                        <span>Color: <strong className="text-slate-800">{variant.color}</strong></span>
+                        <span>Fit: <strong className="text-slate-800">{variant.fit}</strong></span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="text-right flex items-center gap-4">
-                    <div>
-                      <div className="text-base font-bold text-slate-100">
-                        ₹{variant.baseSellingPrice.toLocaleString('en-IN')}
-                      </div>
-                      <div className="text-[11px] text-slate-400 flex items-center justify-end gap-1.5">
-                        <span className={`px-1 py-0.2 rounded font-medium ${gstSlab === 5 ? 'bg-emerald-950 text-emerald-400 border border-emerald-800' : 'bg-purple-950 text-purple-400 border border-purple-800'}`}>
-                          GST {gstSlab}%
-                        </span>
-                        <span>MRP: ₹{variant.mrp}</span>
-                      </div>
+                  <div className="text-right">
+                    <div className="font-mono font-bold text-slate-900 text-base">
+                      ₹{variant.baseSellingPrice.toLocaleString('en-IN')}
                     </div>
-
-                    <div className="w-20 text-center">
-                      <span className={`text-xs px-2 py-0.5 rounded font-medium inline-block ${
-                        isLowStock
-                          ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                          : 'bg-slate-800 text-slate-300'
-                      }`}>
-                        {variant.stockOnHand} in stock
+                    <div className="text-[10px] text-slate-500 flex items-center justify-end gap-1.5 mt-0.5">
+                      <span className="bg-slate-100 text-slate-700 px-1 rounded">
+                        GST: {gstSlab}%
+                      </span>
+                      <span className={isLowStock ? 'text-amber-600 font-semibold' : 'text-emerald-600 font-semibold'}>
+                        Stock: {variant.stockOnHand}
                       </span>
                     </div>
-
-                    {isSelected && (
-                      <div className="text-indigo-400">
-                        <Check className="w-5 h-5" />
-                      </div>
-                    )}
                   </div>
                 </div>
               );
@@ -195,10 +181,10 @@ export const ManualSearchModal: React.FC<ManualSearchModalProps> = ({
           )}
         </div>
 
-        {/* Footer shortcuts */}
-        <div className="px-5 py-2.5 bg-slate-800/80 border-t border-slate-700 flex justify-between items-center text-[11px] text-slate-400">
-          <span>Press <strong>Enter</strong> to Add to Cart | <strong>Esc</strong> to Cancel</span>
-          <span>{results.length} garments matched</span>
+        {/* Footer info */}
+        <div className="px-5 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+          <span>Found {results.length} styles</span>
+          <span>Press Enter to select</span>
         </div>
       </div>
     </div>

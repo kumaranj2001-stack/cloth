@@ -63,28 +63,30 @@ export const StockAgingView: React.FC<StockAgingViewProps> = ({ currentUser }) =
   };
 
   return (
-    <div className="flex-1 flex flex-col p-6 bg-slate-950 overflow-y-auto">
+    <div className="flex-1 flex flex-col p-6 bg-slate-50 overflow-y-auto">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-800">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200">
         <div>
           <div className="flex items-center gap-2">
-            <Clock className="w-5 h-5 text-amber-400" />
-            <h2 className="text-lg font-bold text-slate-100">
+            <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600">
+              <Clock className="w-4 h-4" />
+            </div>
+            <h2 className="text-lg font-bold text-slate-900">
               Apparel Dead-Stock Aging & Shrinkage Cycle Audits
             </h2>
           </div>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Automated 30/60/90-day aging flags to prevent dead capital and track shrinkage ledgers
           </p>
         </div>
 
         {/* Filter Badges */}
-        <div className="flex items-center gap-2 bg-slate-900 p-1 rounded-xl border border-slate-800 text-xs font-semibold">
+        <div className="flex items-center gap-2 bg-white p-1 rounded-xl border border-slate-200 text-xs font-bold shadow-2xs">
           <button
             type="button"
             onClick={() => setFilterThreshold(0)}
-            className={`px-3 py-1.5 rounded-lg cursor-pointer transition-colors ${
-              filterThreshold === 0 ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'
+            className={`px-3 py-1.5 rounded-lg cursor-pointer transition-all ${
+              filterThreshold === 0 ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             All Stock
@@ -92,8 +94,8 @@ export const StockAgingView: React.FC<StockAgingViewProps> = ({ currentUser }) =
           <button
             type="button"
             onClick={() => setFilterThreshold(30)}
-            className={`px-3 py-1.5 rounded-lg cursor-pointer transition-colors ${
-              filterThreshold === 30 ? 'bg-amber-600 text-white' : 'text-amber-400 hover:text-amber-300'
+            className={`px-3 py-1.5 rounded-lg cursor-pointer transition-all ${
+              filterThreshold === 30 ? 'bg-amber-600 text-white shadow-xs' : 'text-amber-700 hover:text-amber-900'
             }`}
           >
             &gt; 30 Days Aging
@@ -101,8 +103,8 @@ export const StockAgingView: React.FC<StockAgingViewProps> = ({ currentUser }) =
           <button
             type="button"
             onClick={() => setFilterThreshold(60)}
-            className={`px-3 py-1.5 rounded-lg cursor-pointer transition-colors ${
-              filterThreshold === 60 ? 'bg-orange-600 text-white' : 'text-orange-400 hover:text-orange-300'
+            className={`px-3 py-1.5 rounded-lg cursor-pointer transition-all ${
+              filterThreshold === 60 ? 'bg-orange-600 text-white shadow-xs' : 'text-orange-700 hover:text-orange-900'
             }`}
           >
             &gt; 60 Days Aging
@@ -110,11 +112,11 @@ export const StockAgingView: React.FC<StockAgingViewProps> = ({ currentUser }) =
           <button
             type="button"
             onClick={() => setFilterThreshold(90)}
-            className={`px-3 py-1.5 rounded-lg cursor-pointer transition-colors ${
-              filterThreshold === 90 ? 'bg-red-600 text-white' : 'text-red-400 hover:text-red-300'
+            className={`px-3 py-1.5 rounded-lg cursor-pointer transition-all ${
+              filterThreshold === 90 ? 'bg-red-600 text-white shadow-xs' : 'text-red-700 hover:text-red-900'
             }`}
           >
-            &gt; 90 Days (Critical Markdown)
+            &gt; 90 Days (Critical)
           </button>
         </div>
       </div>
@@ -122,15 +124,15 @@ export const StockAgingView: React.FC<StockAgingViewProps> = ({ currentUser }) =
       {/* Main Grid & Ledger view */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left 2 Cols: Aging Catalog Table */}
-        <div className="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-          <div className="px-5 py-3.5 bg-slate-850 border-b border-slate-800 flex justify-between items-center text-xs">
-            <span className="font-semibold text-slate-200">
+        <div className="lg:col-span-2 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
+          <div className="px-5 py-3.5 bg-slate-50/80 border-b border-slate-200 flex justify-between items-center text-xs">
+            <span className="font-bold text-slate-800">
               Aging Garment SKUs ({filteredVariants.length} items)
             </span>
             <button
               type="button"
               onClick={loadData}
-              className="text-slate-400 hover:text-indigo-400 flex items-center gap-1 cursor-pointer"
+              className="text-slate-500 hover:text-indigo-600 flex items-center gap-1 cursor-pointer font-medium transition-colors"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Refresh</span>
@@ -140,7 +142,7 @@ export const StockAgingView: React.FC<StockAgingViewProps> = ({ currentUser }) =
           <div className="overflow-x-auto max-h-[600px] overflow-y-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-slate-900/90 text-slate-400 uppercase text-[10px] font-semibold border-b border-slate-800">
+                <tr className="bg-slate-50 text-slate-600 uppercase text-[10px] font-bold border-b border-slate-200">
                   <th className="py-2.5 px-4">Garment SKU</th>
                   <th className="py-2.5 px-3">Size/Color</th>
                   <th className="py-2.5 px-3 text-center">Stock</th>
@@ -149,26 +151,26 @@ export const StockAgingView: React.FC<StockAgingViewProps> = ({ currentUser }) =
                   <th className="py-2.5 px-3 text-center">Cycle Audit</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60">
+              <tbody className="divide-y divide-slate-100 bg-white">
                 {filteredVariants.map(v => {
                   const days = getDaysSinceInward(v.inwardDate);
                   const isAuditOpen = auditVariantId === v.id;
 
-                  let badgeColor = 'bg-slate-800 text-slate-300 border-slate-700';
-                  if (days >= 90) badgeColor = 'bg-red-950/80 text-red-400 border-red-800';
-                  else if (days >= 60) badgeColor = 'bg-orange-950/80 text-orange-400 border-orange-800';
-                  else if (days >= 30) badgeColor = 'bg-amber-950/80 text-amber-400 border-amber-800';
+                  let badgeColor = 'bg-slate-100 text-slate-700 border-slate-200';
+                  if (days >= 90) badgeColor = 'bg-red-50 text-red-700 border-red-200';
+                  else if (days >= 60) badgeColor = 'bg-orange-50 text-orange-700 border-orange-200';
+                  else if (days >= 30) badgeColor = 'bg-amber-50 text-amber-700 border-amber-200';
 
                   return (
-                    <tr key={v.id} className="hover:bg-slate-800/30">
+                    <tr key={v.id} className="hover:bg-slate-50/70">
                       <td className="py-2.5 px-4">
-                        <div className="font-semibold text-slate-100">{v.styleName}</div>
-                        <div className="text-[10px] text-slate-400 font-mono">{v.sku}</div>
+                        <div className="font-bold text-slate-900">{v.styleName}</div>
+                        <div className="text-[10px] text-slate-500 font-mono">{v.sku}</div>
                       </td>
-                      <td className="py-2.5 px-3 text-slate-300">
+                      <td className="py-2.5 px-3 text-slate-600">
                         {v.size} / {v.color}
                       </td>
-                      <td className="py-2.5 px-3 text-center font-bold font-mono text-slate-100">
+                      <td className="py-2.5 px-3 text-center font-bold font-mono text-slate-900">
                         {v.stockOnHand}
                       </td>
                       <td className="py-2.5 px-3 text-center">
@@ -176,30 +178,30 @@ export const StockAgingView: React.FC<StockAgingViewProps> = ({ currentUser }) =
                           {days} Days
                         </span>
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono text-slate-200">
+                      <td className="py-2.5 px-3 text-right font-mono font-bold text-slate-900">
                         ₹{v.baseSellingPrice}
                       </td>
                       <td className="py-2.5 px-3 text-center">
                         {isAuditOpen ? (
-                          <div className="flex items-center gap-1">
+                          <div className="flex items-center gap-1 justify-center">
                             <input
                               type="number"
                               min={0}
                               value={auditPhysicalCount}
                               onChange={e => setAuditPhysicalCount(Number(e.target.value))}
-                              className="w-14 bg-slate-950 border border-indigo-500 rounded px-1.5 py-0.5 text-xs text-white text-center font-mono"
+                              className="w-14 bg-white border border-indigo-500 rounded px-1.5 py-0.5 text-xs text-slate-900 text-center font-mono focus:outline-none"
                             />
                             <button
                               type="button"
                               onClick={() => handlePostAuditCount(v)}
-                              className="px-2 py-0.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-[10px] font-bold cursor-pointer"
+                              className="px-2 py-0.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-[10px] font-bold cursor-pointer transition-colors"
                             >
                               Save
                             </button>
                             <button
                               type="button"
                               onClick={() => setAuditVariantId(null)}
-                              className="px-1 text-slate-400 hover:text-slate-200 text-xs"
+                              className="px-1 text-slate-400 hover:text-slate-600 text-xs cursor-pointer"
                             >
                               ✕
                             </button>
@@ -211,7 +213,7 @@ export const StockAgingView: React.FC<StockAgingViewProps> = ({ currentUser }) =
                               setAuditVariantId(v.id);
                               setAuditPhysicalCount(v.stockOnHand);
                             }}
-                            className="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-indigo-300 rounded text-[10px] font-semibold border border-slate-750 cursor-pointer"
+                            className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-indigo-700 rounded-lg text-[10px] font-bold border border-slate-200 cursor-pointer transition-colors"
                           >
                             Count
                           </button>
@@ -226,15 +228,15 @@ export const StockAgingView: React.FC<StockAgingViewProps> = ({ currentUser }) =
         </div>
 
         {/* Right Col: Immutable Stock Movements Ledger */}
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl flex flex-col">
-          <div className="px-5 py-3.5 bg-slate-850 border-b border-slate-800 flex items-center gap-2 text-xs font-semibold text-slate-200">
-            <BarChart2 className="w-4 h-4 text-emerald-400" />
+        <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs flex flex-col">
+          <div className="px-5 py-3.5 bg-slate-50/80 border-b border-slate-200 flex items-center gap-2 text-xs font-bold text-slate-800">
+            <BarChart2 className="w-4 h-4 text-emerald-600" />
             <span>Immutable Stock Movement Ledger</span>
           </div>
 
-          <div className="flex-1 p-4 overflow-y-auto max-h-[600px] space-y-2.5">
+          <div className="flex-1 p-4 overflow-y-auto max-h-[600px] space-y-2.5 bg-white">
             {recentMovements.length === 0 ? (
-              <div className="text-center py-10 text-xs text-slate-500">
+              <div className="text-center py-10 text-xs text-slate-400">
                 No stock movements logged yet.
               </div>
             ) : (
@@ -243,22 +245,22 @@ export const StockAgingView: React.FC<StockAgingViewProps> = ({ currentUser }) =
                 return (
                   <div
                     key={m.id}
-                    className="bg-slate-950/70 border border-slate-800 rounded-xl p-3 text-xs space-y-1"
+                    className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-1"
                   >
                     <div className="flex justify-between items-center">
-                      <span className="font-bold text-slate-200 uppercase tracking-wide text-[10px] bg-slate-800 px-1.5 py-0.2 rounded">
+                      <span className="font-bold text-slate-700 uppercase tracking-wide text-[10px] bg-white border border-slate-200 px-1.5 py-0.2 rounded">
                         {m.movementType}
                       </span>
-                      <span className={`font-mono font-bold text-xs ${isPositive ? 'text-emerald-400' : 'text-red-400'}`}>
+                      <span className={`font-mono font-bold text-xs ${isPositive ? 'text-emerald-700' : 'text-red-600'}`}>
                         {isPositive ? `+${m.quantityDelta}` : m.quantityDelta} Units
                       </span>
                     </div>
 
-                    <div className="text-[11px] text-slate-400 truncate">
-                      Ref: <span className="font-mono text-slate-300">{m.referenceId}</span>
+                    <div className="text-[11px] text-slate-500 truncate">
+                      Ref: <span className="font-mono text-slate-700 font-semibold">{m.referenceId}</span>
                     </div>
 
-                    <div className="flex justify-between text-[10px] text-slate-500 pt-0.5">
+                    <div className="flex justify-between text-[10px] text-slate-400 pt-0.5">
                       <span>By: {m.actorName}</span>
                       <span>{new Date(m.timestamp).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}</span>
                     </div>

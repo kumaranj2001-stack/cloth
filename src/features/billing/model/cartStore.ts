@@ -1,8 +1,16 @@
 import { create } from 'zustand';
-import { ApparelVariant } from '../../../entities/apparel/model/types';
+import { ApparelVariant, ApparelSize } from '../../../entities/apparel/model/types';
 import { InvoiceItem, ParkedBill } from '../../../entities/invoice/model/types';
 import { CustomerProfile } from '../../../entities/store/model/types';
 import { calculateLineItemGST, calculateInvoiceTotals, InvoiceTotals } from '../../../shared/lib/gstMath';
+
+export interface AddItemOptions {
+  quantity?: number;
+  unitPrice?: number;
+  appliedGSTRate?: number;
+  size?: ApparelSize;
+  mrp?: number;
+}
 
 interface CartState {
   items: InvoiceItem[];
@@ -21,7 +29,7 @@ interface CartState {
 
   // Actions
   setStoreStateCode: (code: string) => void;
-  addItem: (variant: ApparelVariant) => void;
+  addItem: (variant: ApparelVariant, options?: AddItemOptions) => void;
   updateQuantity: (index: number, quantity: number) => void;
   updateLineDiscount: (index: number, discountAmount: number, discountPercent: number) => void;
   removeItem: (index: number) => void;
@@ -49,26 +57,49 @@ export const useCartStore = create<CartState>((set, get) => ({
 
   setStoreStateCode: (code: string) => set({ storeStateCode: code }),
 
-  addItem: (variant: ApparelVariant) => {
+  addItem: (variant: ApparelVariant, options?: AddItemOptions) => {
     const { items, storeStateCode, buyerStateCode } = get();
-    const existingIndex = items.findIndex(item => item.variant.id === variant.id);
+    
+    // If a custom size was specified that differs from the variant size, adjust variant identity
+    const effectiveVariant: ApparelVariant = options?.size && options.size !== variant.size
+      ? {
+          ...variant,
+          id: `${variant.id}-${options.size}`,
+          sku: variant.sku.replace(/-[A-Z0-9]+$/, `-${options.size}`),
+          size: options.size,
+        }
+      : variant;
+
+    const addQty = options?.quantity && options.quantity > 0 ? options.quantity : 1;
+    const unitPrice = options?.unitPrice !== undefined && options.unitPrice >= 0
+      ? options.unitPrice
+      : variant.baseSellingPrice;
+    const mrp = options?.mrp !== undefined && options.mrp >= 0 ? options.mrp : variant.mrp;
+    const customGstRate = options?.appliedGSTRate;
+
+    const existingIndex = items.findIndex(item => item.variant.id === effectiveVariant.id);
 
     if (existingIndex >= 0) {
       // Increment quantity
       const existing = items[existingIndex];
-      const newQty = existing.quantity + 1;
+      const newQty = existing.quantity + addQty;
+      const rateToUse = options?.unitPrice !== undefined ? unitPrice : existing.unitSellingPrice;
+      const gstRateToUse = customGstRate !== undefined ? customGstRate : existing.appliedGSTRate;
+
       const gst = calculateLineItemGST(
-        existing.unitSellingPrice,
+        rateToUse,
         newQty,
         existing.discountAmount,
         storeStateCode,
         buyerStateCode || storeStateCode,
-        true
+        true,
+        gstRateToUse
       );
 
       const updatedItems = [...items];
       updatedItems[existingIndex] = {
         ...existing,
+        unitSellingPrice: rateToUse,
         quantity: newQty,
         effectiveNetPricePerPiece: gst.effectiveNetPricePerPiece,
         appliedGSTRate: gst.appliedRate,
@@ -83,25 +114,26 @@ export const useCartStore = create<CartState>((set, get) => ({
       set({
         items: updatedItems,
         selectedItemIndex: existingIndex,
-        lastAddedVariantId: variant.id,
+        lastAddedVariantId: effectiveVariant.id,
       });
     } else {
       // Prepend new item to active cart
       const gst = calculateLineItemGST(
-        variant.baseSellingPrice,
-        1,
+        unitPrice,
+        addQty,
         0,
         storeStateCode,
         buyerStateCode || storeStateCode,
-        true
+        true,
+        customGstRate
       );
 
       const newItem: InvoiceItem = {
         id: `ITEM-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
-        variant,
-        quantity: 1,
-        mrp: variant.mrp,
-        unitSellingPrice: variant.baseSellingPrice,
+        variant: effectiveVariant,
+        quantity: addQty,
+        mrp,
+        unitSellingPrice: unitPrice,
         discountAmount: 0,
         discountPercent: 0,
         effectiveNetPricePerPiece: gst.effectiveNetPricePerPiece,
@@ -117,13 +149,13 @@ export const useCartStore = create<CartState>((set, get) => ({
       set({
         items: [newItem, ...items],
         selectedItemIndex: 0,
-        lastAddedVariantId: variant.id,
+        lastAddedVariantId: effectiveVariant.id,
       });
     }
 
     // Reset flash marker after 700ms
     setTimeout(() => {
-      if (get().lastAddedVariantId === variant.id) {
+      if (get().lastAddedVariantId === effectiveVariant.id) {
         set({ lastAddedVariantId: null });
       }
     }, 700);

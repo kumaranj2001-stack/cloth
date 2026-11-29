@@ -10,7 +10,7 @@
  */
 
 export interface GstCalculationResult {
-  appliedRate: 5 | 18;
+  appliedRate: number;
   effectiveNetPricePerPiece: number;
   totalNetValue: number;
   taxableValue: number;
@@ -56,7 +56,8 @@ export function calculateLineItemGST(
   discountAmount: number = 0,
   storeStateCode: string = '27',
   buyerStateCode: string = '27',
-  taxInclusive: boolean = true
+  taxInclusive: boolean = true,
+  overrideGSTRate?: number
 ): GstCalculationResult {
   const safeQty = Math.max(1, quantity);
   const grossValue = unitPrice * safeQty;
@@ -65,8 +66,10 @@ export function calculateLineItemGST(
   // Statutory threshold applies per piece on final net realized value
   const effectiveNetPricePerPiece = roundTo2(netValue / safeQty);
   
-  // Threshold boundary is ₹2,500.00
-  const appliedRate: 5 | 18 = effectiveNetPricePerPiece <= 2500 ? 5 : 18;
+  // Threshold boundary is ₹2,500.00 (or custom override if specified)
+  const appliedRate: number = overrideGSTRate !== undefined
+    ? overrideGSTRate
+    : (effectiveNetPricePerPiece <= 2500 ? 5 : 18);
   
   let taxableValue: number;
   let totalTax: number;
@@ -131,6 +134,7 @@ export function calculateInvoiceTotals(
     unitSellingPrice: number;
     quantity: number;
     discountAmount: number;
+    appliedGSTRate?: number;
   }>,
   billDiscount: { type: 'percent' | 'fixed'; value: number } | null,
   storeStateCode: string = '27',
@@ -176,7 +180,8 @@ export function calculateInvoiceTotals(
       finalItemDiscount,
       storeStateCode,
       buyerStateCode,
-      true
+      true,
+      item.appliedGSTRate
     );
 
     taxableAmount += gstRes.taxableValue;

@@ -102,4 +102,47 @@ describe('Quratech POS Workflow & Repository Benchmarks', () => {
     expect(totals.billDiscountAmount).toBeGreaterThan(0);
     expect(totals.grandTotal).toBeLessThan(2379.15);
   });
+
+  it('supports Manual Product Entry with custom quantity, unit price, size variant, and GST rate', () => {
+    const cart = useCartStore.getState();
+    const sampleVariant = INITIAL_VARIANTS[0]; // Oxford Blue S, base ₹2,799
+
+    // Add with manual entry bar options: size XL, quantity 6 (bulk half-dozen), wholesale unit price ₹1,950, 5% GST
+    cart.addItem(sampleVariant, {
+      quantity: 6,
+      unitPrice: 1950,
+      appliedGSTRate: 5,
+      size: 'XL',
+    });
+
+    const items = useCartStore.getState().items;
+    expect(items.length).toBe(1);
+    expect(items[0].quantity).toBe(6);
+    expect(items[0].unitSellingPrice).toBe(1950);
+    expect(items[0].variant.size).toBe('XL');
+    expect(items[0].appliedGSTRate).toBe(5);
+    expect(items[0].lineTotal).toBe(1950 * 6); // ₹11,700
+
+    // Add additional quantity of the same item with size XL
+    cart.addItem(sampleVariant, {
+      quantity: 2,
+      unitPrice: 1950,
+      appliedGSTRate: 5,
+      size: 'XL',
+    });
+
+    expect(useCartStore.getState().items.length).toBe(1);
+    expect(useCartStore.getState().items[0].quantity).toBe(8);
+
+    // Add same style in size M -> creates a distinct line item for size variant M
+    cart.addItem(sampleVariant, {
+      quantity: 1,
+      unitPrice: 2799,
+      size: 'M',
+    });
+
+    expect(useCartStore.getState().items.length).toBe(2);
+    expect(useCartStore.getState().items[0].variant.size).toBe('M');
+    expect(useCartStore.getState().items[1].variant.size).toBe('XL');
+  });
 });

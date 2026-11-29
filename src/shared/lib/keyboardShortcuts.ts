@@ -3,9 +3,11 @@ import { useEffect } from 'react';
 export interface ShortcutHandlers {
   onF1NewBill?: () => void;
   onF2Search?: () => void;
+  onF3ManualEntry?: () => void;
   onF3LineDiscount?: () => void;
   onF4ParkBill?: () => void;
   onF5ResumeBill?: () => void;
+  onF6LineDiscount?: () => void;
   onF8BillDiscount?: () => void;
   onF9Payment?: () => void;
   onF10Settle?: () => void;
@@ -27,7 +29,11 @@ export function usePosKeyboardShortcuts(handlers: ShortcutHandlers) {
           break;
         case 'F3':
           e.preventDefault();
-          handlers.onF3LineDiscount?.();
+          if (handlers.onF3ManualEntry) {
+            handlers.onF3ManualEntry();
+          } else {
+            handlers.onF3LineDiscount?.();
+          }
           break;
         case 'F4':
           e.preventDefault();
@@ -36,6 +42,10 @@ export function usePosKeyboardShortcuts(handlers: ShortcutHandlers) {
         case 'F5':
           e.preventDefault();
           handlers.onF5ResumeBill?.();
+          break;
+        case 'F6':
+          e.preventDefault();
+          handlers.onF6LineDiscount?.();
           break;
         case 'F8':
           e.preventDefault();

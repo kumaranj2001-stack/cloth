@@ -17,7 +17,7 @@ export interface InvoiceItem {
   discountAmount: number; // Line item discount per piece or total
   discountPercent: number;
   effectiveNetPricePerPiece: number; // (unitSellingPrice * quantity - discountAmount) / quantity
-  appliedGSTRate: 5 | 18; // 2025-2026 apparel GST framework: <= 2500 -> 5%, > 2500 -> 18%
+  appliedGSTRate: number; // 2025-2026 apparel GST framework: <= 2500 -> 5%, > 2500 -> 18% (or custom/override rate)
   taxableValue: number; // Back-calculated: netValue / (1 + rate/100)
   cgst: number; // 2.5% or 9% for intra-state
   sgst: number; // 2.5% or 9% for intra-state
