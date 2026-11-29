@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   FileText,
   Plus,
@@ -21,8 +21,14 @@ interface GenericModuleViewProps {
 }
 
 export const GenericModuleView: React.FC<GenericModuleViewProps> = ({ route }) => {
-  const activeCompany = useCuratechStore((s) => s.getActiveCompany());
+  const companies = useCuratechStore((s) => s.companies);
+  const activeCompanyId = useCuratechStore((s) => s.activeCompanyId);
   const activeFinancialYearId = useCuratechStore((s) => s.activeFinancialYearId);
+
+  const activeCompany = useMemo(
+    () => companies.find((c) => c.id === activeCompanyId) || companies[0],
+    [companies, activeCompanyId]
+  );
 
   const getModuleConfig = (r: NavigationRoute) => {
     switch (r) {

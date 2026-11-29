@@ -7,14 +7,14 @@ import {
   IStoreRepository,
   IAlterationRepository,
 } from './contracts/IRepositories';
-import { MockVariantRepository } from './adapters/mock/MockVariantRepository';
-import { MockInvoiceRepository } from './adapters/mock/MockInvoiceRepository';
+import { DesktopVariantRepository } from './adapters/desktop/DesktopVariantRepository';
+import { DesktopInvoiceRepository } from './adapters/desktop/DesktopInvoiceRepository';
 import {
-  MockInventoryRepository,
-  MockCustomerRepository,
-  MockStoreRepository,
-  MockAlterationRepository,
-} from './adapters/mock/MockOtherRepositories';
+  DesktopInventoryRepository,
+  DesktopCustomerRepository,
+  DesktopStoreRepository,
+  DesktopAlterationRepository,
+} from './adapters/desktop/DesktopOtherRepositories';
 
 export interface RepositoryContextType {
   variantRepo: IVariantRepository;
@@ -28,16 +28,16 @@ export interface RepositoryContextType {
 const RepositoryContext = createContext<RepositoryContextType | null>(null);
 
 export const RepositoryProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Phase 1: Initialize local/mock adapters (or Firebase adapters when configured)
-  // Phase 2: Swap these instantiated classes with Postgres/Supabase adapters here in this single file!
+  // Desktop Backend Service Repository Adapters (decoupled from browser localStorage sandbox)
+  // Fully memoized using useMemo to prevent downstream consumer components from re-rendering infinitely
   const repositories = useMemo<RepositoryContextType>(() => {
     return {
-      variantRepo: new MockVariantRepository(),
-      invoiceRepo: new MockInvoiceRepository(),
-      inventoryRepo: new MockInventoryRepository(),
-      customerRepo: new MockCustomerRepository(),
-      storeRepo: new MockStoreRepository(),
-      alterationRepo: new MockAlterationRepository(),
+      variantRepo: new DesktopVariantRepository(),
+      invoiceRepo: new DesktopInvoiceRepository(),
+      inventoryRepo: new DesktopInventoryRepository(),
+      customerRepo: new DesktopCustomerRepository(),
+      storeRepo: new DesktopStoreRepository(),
+      alterationRepo: new DesktopAlterationRepository(),
     };
   }, []);
 

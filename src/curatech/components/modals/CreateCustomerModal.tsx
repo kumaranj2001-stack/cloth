@@ -1,17 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { X, Check, Building, ShieldCheck, UserCheck, AlertCircle } from 'lucide-react';
 import { useCuratechStore } from '../../store/curatechStore';
 import { PartyGroup } from '../../types/erpTypes';
 
 export const CreateCustomerModal: React.FC = () => {
-  const {
-    isCreateCustomerModalOpen,
-    setIsCreateCustomerModalOpen,
-    createCustomer,
-    getActiveCompany,
-  } = useCuratechStore();
+  const isCreateCustomerModalOpen = useCuratechStore((s) => s.isCreateCustomerModalOpen);
+  const setIsCreateCustomerModalOpen = useCuratechStore((s) => s.setIsCreateCustomerModalOpen);
+  const createCustomer = useCuratechStore((s) => s.createCustomer);
+  const companies = useCuratechStore((s) => s.companies);
+  const activeCompanyId = useCuratechStore((s) => s.activeCompanyId);
 
-  const activeCompany = getActiveCompany();
+  const activeCompany = useMemo(
+    () => companies.find((c) => c.id === activeCompanyId) || companies[0],
+    [companies, activeCompanyId]
+  );
 
   const [account, setAccount] = useState('');
   const [printName, setPrintName] = useState('');

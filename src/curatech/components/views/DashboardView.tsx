@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   TrendingUp,
   TrendingDown,
@@ -18,11 +18,55 @@ import {
 import { useCuratechStore } from '../../store/curatechStore';
 
 export const DashboardView: React.FC = () => {
-  const activeCompany = useCuratechStore((s) => s.getActiveCompany());
+  const companies = useCuratechStore((s) => s.companies);
+  const activeCompanyId = useCuratechStore((s) => s.activeCompanyId);
   const activeFinancialYearId = useCuratechStore((s) => s.activeFinancialYearId);
-  const kpis = useCuratechStore((s) => s.getDashboardKPIs());
-  const items = useCuratechStore((s) => s.getScopedItems());
-  const salesOrders = useCuratechStore((s) => s.getScopedSalesOrders());
+  const rawItems = useCuratechStore((s) => s.items);
+  const rawSalesOrders = useCuratechStore((s) => s.salesOrders);
+  const rawCustomers = useCuratechStore((s) => s.customers);
+
+  const activeCompany = useMemo(
+    () => companies.find((c) => c.id === activeCompanyId) || companies[0],
+    [companies, activeCompanyId]
+  );
+
+  const items = useMemo(
+    () => rawItems.filter((it) => it.companyId === activeCompanyId),
+    [rawItems, activeCompanyId]
+  );
+
+  const salesOrders = useMemo(
+    () =>
+      rawSalesOrders.filter(
+        (so) => so.companyId === activeCompanyId && so.financialYearId === activeFinancialYearId
+      ),
+    [rawSalesOrders, activeCompanyId, activeFinancialYearId]
+  );
+
+  const customers = useMemo(
+    () => rawCustomers.filter((c) => c.companyId === activeCompanyId),
+    [rawCustomers, activeCompanyId]
+  );
+
+  const kpis = useMemo(() => {
+    const totalSales = salesOrders.reduce((acc, so) => acc + so.grandTotal, 0);
+    const totalReceivables = customers.reduce((acc, c) => acc + c.closingBalance, 0);
+    const totalPurchases = salesOrders.reduce((acc, so) => acc + so.subtotal * 0.62, 0);
+    const cashBankBalance = Math.max(145000, totalSales * 0.45);
+    const totalPayables = Math.round(totalPurchases * 0.38);
+    const netProfit = Math.round(totalSales - totalPurchases - 35000);
+
+    return {
+      totalSales,
+      totalPurchases: Math.round(totalPurchases),
+      cashBankBalance: Math.round(cashBankBalance),
+      totalReceivables: Math.round(totalReceivables),
+      totalPayables,
+      netProfit,
+      ordersCount: salesOrders.length,
+      customersCount: customers.length,
+    };
+  }, [salesOrders, customers]);
 
   const setIsCreateCustomerModalOpen = useCuratechStore((s) => s.setIsCreateCustomerModalOpen);
   const setIsCreateSalesOrderModalOpen = useCuratechStore((s) => s.setIsCreateSalesOrderModalOpen);

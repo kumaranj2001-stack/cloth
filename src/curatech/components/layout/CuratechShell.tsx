@@ -40,6 +40,19 @@ export const CuratechShell: React.FC<CuratechShellProps> = ({ onSwitchToRetailPo
   const setIsCreateSalesOrderModalOpen = useCuratechStore((s) => s.setIsCreateSalesOrderModalOpen);
   const setIsCreateItemModalOpen = useCuratechStore((s) => s.setIsCreateItemModalOpen);
 
+  // Modal open states for conditional mounting
+  const isCreateCustomerModalOpen = useCuratechStore((s) => s.isCreateCustomerModalOpen);
+  const isCreateSalesOrderModalOpen = useCuratechStore((s) => s.isCreateSalesOrderModalOpen);
+  const isCreateItemModalOpen = useCuratechStore((s) => s.isCreateItemModalOpen);
+  const isGlobalSearchOpen = useCuratechStore((s) => s.isGlobalSearchOpen);
+  const isShortcutsModalOpen = useCuratechStore((s) => s.isShortcutsModalOpen);
+  const isTrialBuyNowOpen = useCuratechStore((s) => s.isTrialBuyNowOpen);
+  const isLiveChatOpen = useCuratechStore((s) => s.isLiveChatOpen);
+  const isWhatsAppModalOpen = useCuratechStore((s) => s.isWhatsAppModalOpen);
+  const isBalanceConfirmationOpen = useCuratechStore((s) => s.isBalanceConfirmationOpen);
+  const isTipsModalOpen = useCuratechStore((s) => s.isTipsModalOpen);
+  const isQuickNotesOpen = useCuratechStore((s) => s.isQuickNotesOpen);
+
   // Global Keyboard Shortcuts handler
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
@@ -168,18 +181,18 @@ export const CuratechShell: React.FC<CuratechShellProps> = ({ onSwitchToRetailPo
         </main>
       </div>
 
-      {/* Global Modals */}
-      <CreateCustomerModal />
-      <CreateSalesOrderModal />
-      <CreateItemModal />
-      <GlobalSearchModal />
-      <KeyboardShortcutsModal />
-      <TrialBuyNowModal />
-      <LiveChatWidget />
-      <WhatsAppModal />
-      <BalanceConfirmationModal />
-      <TipsModal />
-      <QuickNotesModal />
+      {/* Global Modals mounted conditionally on-demand */}
+      {isCreateCustomerModalOpen && <CreateCustomerModal />}
+      {isCreateSalesOrderModalOpen && <CreateSalesOrderModal />}
+      {isCreateItemModalOpen && <CreateItemModal />}
+      {isGlobalSearchOpen && <GlobalSearchModal />}
+      {isShortcutsModalOpen && <KeyboardShortcutsModal />}
+      {isTrialBuyNowOpen && <TrialBuyNowModal />}
+      {isLiveChatOpen && <LiveChatWidget />}
+      {isWhatsAppModalOpen && <WhatsAppModal />}
+      {isBalanceConfirmationOpen && <BalanceConfirmationModal />}
+      {isTipsModalOpen && <TipsModal />}
+      {isQuickNotesOpen && <QuickNotesModal />}
     </div>
   );
 };

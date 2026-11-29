@@ -1,4 +1,11 @@
-# Logs
+# Environment variables
+.env
+.env*.local
+
+# Local Data Storage
+data/
+*.tmp.*
+
 logs
 *.log
 npm-debug.log*

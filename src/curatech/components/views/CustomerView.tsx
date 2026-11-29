@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   Star,
   HelpCircle,
@@ -25,20 +25,18 @@ import { useCuratechStore } from '../../store/curatechStore';
 import { CustomerParty } from '../../types/erpTypes';
 
 export const CustomerView: React.FC = () => {
-  const {
-    getScopedCustomers,
-    setIsCreateCustomerModalOpen,
-    setIsBalanceConfirmationOpen,
-    deleteCustomer,
-    toggleCustomerFavorite,
-    customerFilterStatus,
-    setCustomerFilterStatus,
-    customerFilterState,
-    setCustomerFilterState,
-    customerSearchQuery,
-    setCustomerSearchQuery,
-    customers,
-  } = useCuratechStore();
+  const customers = useCuratechStore((s) => s.customers);
+  const activeCompanyId = useCuratechStore((s) => s.activeCompanyId);
+  const customerFilterStatus = useCuratechStore((s) => s.customerFilterStatus);
+  const setCustomerFilterStatus = useCuratechStore((s) => s.setCustomerFilterStatus);
+  const customerFilterState = useCuratechStore((s) => s.customerFilterState);
+  const setCustomerFilterState = useCuratechStore((s) => s.setCustomerFilterState);
+  const customerSearchQuery = useCuratechStore((s) => s.customerSearchQuery);
+  const setCustomerSearchQuery = useCuratechStore((s) => s.setCustomerSearchQuery);
+  const setIsCreateCustomerModalOpen = useCuratechStore((s) => s.setIsCreateCustomerModalOpen);
+  const setIsBalanceConfirmationOpen = useCuratechStore((s) => s.setIsBalanceConfirmationOpen);
+  const deleteCustomer = useCuratechStore((s) => s.deleteCustomer);
+  const toggleCustomerFavorite = useCuratechStore((s) => s.toggleCustomerFavorite);
 
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [sortField, setSortField] = useState<keyof CustomerParty>('account');
@@ -58,7 +56,24 @@ export const CustomerView: React.FC = () => {
     status: true,
   });
 
-  const scopedCustomers = getScopedCustomers();
+  const scopedCustomers = useMemo(() => {
+    return customers.filter((c) => {
+      if (c.companyId !== activeCompanyId) return false;
+      if (customerFilterStatus !== 'All' && c.status !== customerFilterStatus) return false;
+      if (customerFilterState !== 'All' && c.state !== customerFilterState) return false;
+      if (customerSearchQuery.trim()) {
+        const q = customerSearchQuery.toLowerCase();
+        const matches =
+          c.account.toLowerCase().includes(q) ||
+          c.mobileNo.toLowerCase().includes(q) ||
+          c.city.toLowerCase().includes(q) ||
+          c.state.toLowerCase().includes(q) ||
+          (c.gstin && c.gstin.toLowerCase().includes(q));
+        if (!matches) return false;
+      }
+      return true;
+    });
+  }, [customers, activeCompanyId, customerFilterStatus, customerFilterState, customerSearchQuery]);
 
   // Sorting
   const sortedCustomers = [...scopedCustomers].sort((a, b) => {

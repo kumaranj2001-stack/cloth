@@ -19,7 +19,12 @@ import { useCuratechStore } from '../../store/curatechStore';
 import { ItemMasterRecord } from '../../types/erpTypes';
 
 export const ItemMasterView: React.FC = () => {
-  const items = useCuratechStore((s) => s.getScopedItems());
+  const rawItems = useCuratechStore((s) => s.items);
+  const activeCompanyId = useCuratechStore((s) => s.activeCompanyId);
+  const items = useMemo(
+    () => rawItems.filter((it) => it.companyId === activeCompanyId),
+    [rawItems, activeCompanyId]
+  );
   const itemGroups = useCuratechStore((s) => s.itemGroups);
   const itemCategories = useCuratechStore((s) => s.itemCategories);
   const setIsCreateItemModalOpen = useCuratechStore((s) => s.setIsCreateItemModalOpen);

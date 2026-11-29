@@ -1,22 +1,32 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { X, Plus, Trash2, ShoppingCart, CheckCircle, Calculator, Building, AlertCircle } from 'lucide-react';
 import { useCuratechStore } from '../../store/curatechStore';
 import { SalesOrderItem, SalesOrderStatus } from '../../types/erpTypes';
 
 export const CreateSalesOrderModal: React.FC = () => {
-  const {
-    isCreateSalesOrderModalOpen,
-    setIsCreateSalesOrderModalOpen,
-    createSalesOrder,
-    getScopedCustomers,
-    getScopedItems,
-    getActiveCompany,
-    activeFinancialYearId,
-  } = useCuratechStore();
+  const isCreateSalesOrderModalOpen = useCuratechStore((s) => s.isCreateSalesOrderModalOpen);
+  const setIsCreateSalesOrderModalOpen = useCuratechStore((s) => s.setIsCreateSalesOrderModalOpen);
+  const createSalesOrder = useCuratechStore((s) => s.createSalesOrder);
+  const companies = useCuratechStore((s) => s.companies);
+  const activeCompanyId = useCuratechStore((s) => s.activeCompanyId);
+  const rawCustomers = useCuratechStore((s) => s.customers);
+  const rawItems = useCuratechStore((s) => s.items);
+  const activeFinancialYearId = useCuratechStore((s) => s.activeFinancialYearId);
 
-  const activeCompany = getActiveCompany();
-  const customers = getScopedCustomers();
-  const availableItems = getScopedItems();
+  const activeCompany = useMemo(
+    () => companies.find((c) => c.id === activeCompanyId) || companies[0],
+    [companies, activeCompanyId]
+  );
+
+  const customers = useMemo(
+    () => rawCustomers.filter((c) => c.companyId === activeCompanyId),
+    [rawCustomers, activeCompanyId]
+  );
+
+  const availableItems = useMemo(
+    () => rawItems.filter((it) => it.companyId === activeCompanyId),
+    [rawItems, activeCompanyId]
+  );
 
   const [customerId, setCustomerId] = useState(customers[1]?.id || customers[0]?.id || '');
   const [orderDate, setOrderDate] = useState(new Date().toISOString().slice(0, 10));

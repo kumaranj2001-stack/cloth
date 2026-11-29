@@ -16,9 +16,23 @@ export const GlobalSearchModal: React.FC = () => {
   const onClose = () => useCuratechStore.getState().setIsGlobalSearchOpen(false);
   const setActiveRoute = useCuratechStore((s) => s.setActiveRoute);
 
-  const customers = useCuratechStore((s) => s.getScopedCustomers());
-  const items = useCuratechStore((s) => s.getScopedItems());
-  const salesOrders = useCuratechStore((s) => s.getScopedSalesOrders());
+  const rawCustomers = useCuratechStore((s) => s.customers);
+  const rawItems = useCuratechStore((s) => s.items);
+  const rawOrders = useCuratechStore((s) => s.salesOrders);
+  const activeCompanyId = useCuratechStore((s) => s.activeCompanyId);
+
+  const customers = useMemo(
+    () => rawCustomers.filter((c) => c.companyId === activeCompanyId),
+    [rawCustomers, activeCompanyId]
+  );
+  const items = useMemo(
+    () => rawItems.filter((it) => it.companyId === activeCompanyId),
+    [rawItems, activeCompanyId]
+  );
+  const salesOrders = useMemo(
+    () => rawOrders.filter((so) => so.companyId === activeCompanyId),
+    [rawOrders, activeCompanyId]
+  );
 
   const [query, setQuery] = useState('');
 

@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { defaultDesktopClient } from '../../shared/api/adapters/desktop/DesktopApiClient';
 import {
   Company,
   FinancialYear,
@@ -477,9 +478,10 @@ export const useCuratechStore = create<CuratechState>((set, get) => ({
   isLiveChatOnline: true,
 
   // Navigation & Shell
-  setActiveRoute: (route) => set({ activeRoute: route }),
+  setActiveRoute: (route) => set((state) => (state.activeRoute === route ? state : { activeRoute: route })),
   toggleSidebar: () => set((state) => ({ isSidebarCollapsed: !state.isSidebarCollapsed })),
-  setSidebarCollapsed: (collapsed) => set({ isSidebarCollapsed: collapsed }),
+  setSidebarCollapsed: (collapsed) =>
+    set((state) => (state.isSidebarCollapsed === collapsed ? state : { isSidebarCollapsed: collapsed })),
   toggleSubmenu: (menuKey) =>
     set((state) => ({
       expandedMenus: {
@@ -526,6 +528,19 @@ export const useCuratechStore = create<CuratechState>((set, get) => ({
       ledgerEntries: newLedgers,
       isCreateCustomerModalOpen: false,
     });
+
+    // Asynchronously persist directly to desktop backend file system
+    defaultDesktopClient
+      .post('/customers', {
+        id: newCustomer.id,
+        name: newCustomer.account,
+        phone: newCustomer.mobileNo,
+        city: newCustomer.city,
+        state: newCustomer.state,
+        gstin: newCustomer.gstin,
+      })
+      .catch(() => {});
+
     return newCustomer;
   },
 
@@ -591,6 +606,10 @@ export const useCuratechStore = create<CuratechState>((set, get) => ({
       items: updatedItems,
       isCreateSalesOrderModalOpen: false,
     });
+
+    // Asynchronously persist directly to desktop backend file system
+    defaultDesktopClient.post('/sales-orders', newOrder).catch(() => {});
+
     return newOrder;
   },
 
@@ -658,22 +677,22 @@ export const useCuratechStore = create<CuratechState>((set, get) => ({
       itemUnits: [...state.itemUnits, { ...unit, id: `unt-${Date.now()}` }],
     })),
 
-  // Modals state setters
-  setIsCreateCustomerModalOpen: (open) => set({ isCreateCustomerModalOpen: open }),
-  setIsCreateSalesOrderModalOpen: (open) => set({ isCreateSalesOrderModalOpen: open }),
-  setIsCreateItemModalOpen: (open) => set({ isCreateItemModalOpen: open }),
-  setIsGlobalSearchOpen: (open) => set({ isGlobalSearchOpen: open }),
-  setIsShortcutsModalOpen: (open) => set({ isShortcutsModalOpen: open }),
-  setIsCompanySwitcherOpen: (open) => set({ isCompanySwitcherOpen: open }),
-  setIsLiveChatOpen: (open) => set({ isLiveChatOpen: open }),
-  setIsWhatsAppModalOpen: (open) => set({ isWhatsAppModalOpen: open }),
-  setIsTrialBuyNowOpen: (open) => set({ isTrialBuyNowOpen: open }),
-  setIsBalanceConfirmationOpen: (open) => set({ isBalanceConfirmationOpen: open }),
-  setIsTipsModalOpen: (open) => set({ isTipsModalOpen: open }),
-  setIsQuickNotesOpen: (open) => set({ isQuickNotesOpen: open }),
-  setIsSupportDropdownOpen: (open) => set({ isSupportDropdownOpen: open }),
-  setIsUserProfileDropdownOpen: (open) => set({ isUserProfileDropdownOpen: open }),
-  setGlobalSearchQuery: (q) => set({ globalSearchQuery: q }),
+  // Modals state setters (guarded against redundant state triggers)
+  setIsCreateCustomerModalOpen: (open) => set((s) => (s.isCreateCustomerModalOpen === open ? s : { isCreateCustomerModalOpen: open })),
+  setIsCreateSalesOrderModalOpen: (open) => set((s) => (s.isCreateSalesOrderModalOpen === open ? s : { isCreateSalesOrderModalOpen: open })),
+  setIsCreateItemModalOpen: (open) => set((s) => (s.isCreateItemModalOpen === open ? s : { isCreateItemModalOpen: open })),
+  setIsGlobalSearchOpen: (open) => set((s) => (s.isGlobalSearchOpen === open ? s : { isGlobalSearchOpen: open })),
+  setIsShortcutsModalOpen: (open) => set((s) => (s.isShortcutsModalOpen === open ? s : { isShortcutsModalOpen: open })),
+  setIsCompanySwitcherOpen: (open) => set((s) => (s.isCompanySwitcherOpen === open ? s : { isCompanySwitcherOpen: open })),
+  setIsLiveChatOpen: (open) => set((s) => (s.isLiveChatOpen === open ? s : { isLiveChatOpen: open })),
+  setIsWhatsAppModalOpen: (open) => set((s) => (s.isWhatsAppModalOpen === open ? s : { isWhatsAppModalOpen: open })),
+  setIsTrialBuyNowOpen: (open) => set((s) => (s.isTrialBuyNowOpen === open ? s : { isTrialBuyNowOpen: open })),
+  setIsBalanceConfirmationOpen: (open) => set((s) => (s.isBalanceConfirmationOpen === open ? s : { isBalanceConfirmationOpen: open })),
+  setIsTipsModalOpen: (open) => set((s) => (s.isTipsModalOpen === open ? s : { isTipsModalOpen: open })),
+  setIsQuickNotesOpen: (open) => set((s) => (s.isQuickNotesOpen === open ? s : { isQuickNotesOpen: open })),
+  setIsSupportDropdownOpen: (open) => set((s) => (s.isSupportDropdownOpen === open ? s : { isSupportDropdownOpen: open })),
+  setIsUserProfileDropdownOpen: (open) => set((s) => (s.isUserProfileDropdownOpen === open ? s : { isUserProfileDropdownOpen: open })),
+  setGlobalSearchQuery: (q) => set((s) => (s.globalSearchQuery === q ? s : { globalSearchQuery: q })),
 
   // Computed Getters
   getActiveCompany: () => {

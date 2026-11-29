@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   Plus,
   Upload,
@@ -16,22 +16,31 @@ import { useCuratechStore } from '../../store/curatechStore';
 import { SalesOrder } from '../../types/erpTypes';
 
 export const SalesOrderView: React.FC = () => {
-  const {
-    getScopedSalesOrders,
-    setIsCreateSalesOrderModalOpen,
-    setIsLiveChatOpen,
-    setIsWhatsAppModalOpen,
-    deleteSalesOrder,
-    convertSalesOrderToInvoice,
-    activeFinancialYearId,
-    getActiveCompany,
-  } = useCuratechStore();
+  const rawSalesOrders = useCuratechStore((s) => s.salesOrders);
+  const companies = useCuratechStore((s) => s.companies);
+  const activeCompanyId = useCuratechStore((s) => s.activeCompanyId);
+  const activeFinancialYearId = useCuratechStore((s) => s.activeFinancialYearId);
+  const setIsCreateSalesOrderModalOpen = useCuratechStore((s) => s.setIsCreateSalesOrderModalOpen);
+  const setIsLiveChatOpen = useCuratechStore((s) => s.setIsLiveChatOpen);
+  const setIsWhatsAppModalOpen = useCuratechStore((s) => s.setIsWhatsAppModalOpen);
+  const deleteSalesOrder = useCuratechStore((s) => s.deleteSalesOrder);
+  const convertSalesOrderToInvoice = useCuratechStore((s) => s.convertSalesOrderToInvoice);
 
   const [forceEmptyStateView, setForceEmptyStateView] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
-  const activeCompany = getActiveCompany();
-  const salesOrders = getScopedSalesOrders();
+  const activeCompany = useMemo(
+    () => companies.find((c) => c.id === activeCompanyId) || companies[0],
+    [companies, activeCompanyId]
+  );
+
+  const salesOrders = useMemo(
+    () =>
+      rawSalesOrders.filter(
+        (so) => so.companyId === activeCompanyId && so.financialYearId === activeFinancialYearId
+      ),
+    [rawSalesOrders, activeCompanyId, activeFinancialYearId]
+  );
 
   const isEmpty = salesOrders.length === 0 || forceEmptyStateView;
 

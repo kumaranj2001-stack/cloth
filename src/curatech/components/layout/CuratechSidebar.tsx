@@ -30,22 +30,20 @@ import { useCuratechStore } from '../../store/curatechStore';
 import { NavigationRoute } from '../../types/erpTypes';
 
 export const CuratechSidebar: React.FC = () => {
-  const {
-    isSidebarCollapsed,
-    setSidebarCollapsed,
-    activeRoute,
-    setActiveRoute,
-    expandedMenus,
-    toggleSubmenu,
-    flyoutItemMasterOpen,
-    setFlyoutItemMasterOpen,
-    setIsCreateCustomerModalOpen,
-    setIsCreateSalesOrderModalOpen,
-    setIsCreateItemModalOpen,
-    setIsLiveChatOpen,
-    setIsWhatsAppModalOpen,
-    isLiveChatOnline,
-  } = useCuratechStore();
+  const isSidebarCollapsed = useCuratechStore((s) => s.isSidebarCollapsed);
+  const setSidebarCollapsed = useCuratechStore((s) => s.setSidebarCollapsed);
+  const activeRoute = useCuratechStore((s) => s.activeRoute);
+  const setActiveRoute = useCuratechStore((s) => s.setActiveRoute);
+  const expandedMenus = useCuratechStore((s) => s.expandedMenus);
+  const toggleSubmenu = useCuratechStore((s) => s.toggleSubmenu);
+  const flyoutItemMasterOpen = useCuratechStore((s) => s.flyoutItemMasterOpen);
+  const setFlyoutItemMasterOpen = useCuratechStore((s) => s.setFlyoutItemMasterOpen);
+  const setIsCreateCustomerModalOpen = useCuratechStore((s) => s.setIsCreateCustomerModalOpen);
+  const setIsCreateSalesOrderModalOpen = useCuratechStore((s) => s.setIsCreateSalesOrderModalOpen);
+  const setIsCreateItemModalOpen = useCuratechStore((s) => s.setIsCreateItemModalOpen);
+  const setIsLiveChatOpen = useCuratechStore((s) => s.setIsLiveChatOpen);
+  const setIsWhatsAppModalOpen = useCuratechStore((s) => s.setIsWhatsAppModalOpen);
+  const isLiveChatOnline = useCuratechStore((s) => s.isLiveChatOnline);
 
   const handleNavClick = (route: NavigationRoute) => {
     setActiveRoute(route);

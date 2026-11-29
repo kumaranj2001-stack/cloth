@@ -1,11 +1,17 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { X, Check, ShieldCheck, Zap, Award, Star } from 'lucide-react';
 import { useCuratechStore } from '../../store/curatechStore';
 
 export const TrialBuyNowModal: React.FC = () => {
   const isOpen = useCuratechStore((s) => s.isTrialBuyNowOpen);
   const onClose = () => useCuratechStore.getState().setIsTrialBuyNowOpen(false);
-  const activeCompany = useCuratechStore((s) => s.getActiveCompany());
+  const companies = useCuratechStore((s) => s.companies);
+  const activeCompanyId = useCuratechStore((s) => s.activeCompanyId);
+
+  const activeCompany = useMemo(
+    () => companies.find((c) => c.id === activeCompanyId) || companies[0],
+    [companies, activeCompanyId]
+  );
 
   if (!isOpen) return null;
 

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import {
   Menu,
   FileText,
@@ -28,34 +28,34 @@ interface CuratechHeaderProps {
 }
 
 export const CuratechHeader: React.FC<CuratechHeaderProps> = ({ onSwitchToRetailPos }) => {
-  const {
-    isSidebarCollapsed,
-    toggleSidebar,
-    companies,
-    activeCompanyId,
-    setActiveCompanyId,
-    activeFinancialYearId,
-    setActiveFinancialYearId,
-    getActiveCompany,
-    setIsGlobalSearchOpen,
-    setIsShortcutsModalOpen,
-    setIsTrialBuyNowOpen,
-    setIsLiveChatOpen,
-    isSupportDropdownOpen,
-    setIsSupportDropdownOpen,
-    isUserProfileDropdownOpen,
-    setIsUserProfileDropdownOpen,
-    setIsTipsModalOpen,
-    setIsQuickNotesOpen,
-    setActiveRoute,
-  } = useCuratechStore();
+  const isSidebarCollapsed = useCuratechStore((s) => s.isSidebarCollapsed);
+  const toggleSidebar = useCuratechStore((s) => s.toggleSidebar);
+  const companies = useCuratechStore((s) => s.companies);
+  const activeCompanyId = useCuratechStore((s) => s.activeCompanyId);
+  const setActiveCompanyId = useCuratechStore((s) => s.setActiveCompanyId);
+  const activeFinancialYearId = useCuratechStore((s) => s.activeFinancialYearId);
+  const setActiveFinancialYearId = useCuratechStore((s) => s.setActiveFinancialYearId);
+  const setIsGlobalSearchOpen = useCuratechStore((s) => s.setIsGlobalSearchOpen);
+  const setIsShortcutsModalOpen = useCuratechStore((s) => s.setIsShortcutsModalOpen);
+  const setIsTrialBuyNowOpen = useCuratechStore((s) => s.setIsTrialBuyNowOpen);
+  const setIsLiveChatOpen = useCuratechStore((s) => s.setIsLiveChatOpen);
+  const isSupportDropdownOpen = useCuratechStore((s) => s.isSupportDropdownOpen);
+  const setIsSupportDropdownOpen = useCuratechStore((s) => s.setIsSupportDropdownOpen);
+  const isUserProfileDropdownOpen = useCuratechStore((s) => s.isUserProfileDropdownOpen);
+  const setIsUserProfileDropdownOpen = useCuratechStore((s) => s.setIsUserProfileDropdownOpen);
+  const setIsTipsModalOpen = useCuratechStore((s) => s.setIsTipsModalOpen);
+  const setIsQuickNotesOpen = useCuratechStore((s) => s.setIsQuickNotesOpen);
+  const setActiveRoute = useCuratechStore((s) => s.setActiveRoute);
 
   const [isCompanyDropdownOpen, setIsCompanyDropdownOpen] = useState(false);
   const companyDropdownRef = useRef<HTMLDivElement>(null);
   const supportDropdownRef = useRef<HTMLDivElement>(null);
   const userDropdownRef = useRef<HTMLDivElement>(null);
 
-  const activeCompany = getActiveCompany();
+  const activeCompany = useMemo(
+    () => companies.find((c) => c.id === activeCompanyId) || companies[0],
+    [companies, activeCompanyId]
+  );
 
   // Close dropdowns on click outside
   useEffect(() => {

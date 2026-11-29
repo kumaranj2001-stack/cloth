@@ -1,15 +1,26 @@
-import React, { useRef } from 'react';
+import React, { useRef, useMemo } from 'react';
 import { X, Printer, Download, FileText, CheckCircle2 } from 'lucide-react';
 import { useCuratechStore } from '../../store/curatechStore';
 
 export const BalanceConfirmationModal: React.FC = () => {
   const isOpen = useCuratechStore((s) => s.isBalanceConfirmationOpen);
   const onClose = () => useCuratechStore.getState().setIsBalanceConfirmationOpen(false);
-  const activeCompany = useCuratechStore((s) => s.getActiveCompany());
-  const customers = useCuratechStore((s) => s.getScopedCustomers());
+  const companies = useCuratechStore((s) => s.companies);
+  const activeCompanyId = useCuratechStore((s) => s.activeCompanyId);
+  const rawCustomers = useCuratechStore((s) => s.customers);
   const activeFinancialYearId = useCuratechStore((s) => s.activeFinancialYearId);
 
   const printAreaRef = useRef<HTMLDivElement>(null);
+
+  const activeCompany = useMemo(
+    () => companies.find((c) => c.id === activeCompanyId) || companies[0],
+    [companies, activeCompanyId]
+  );
+
+  const customers = useMemo(
+    () => rawCustomers.filter((c) => c.companyId === activeCompanyId),
+    [rawCustomers, activeCompanyId]
+  );
 
   if (!isOpen) return null;
 
