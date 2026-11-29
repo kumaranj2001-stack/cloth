@@ -23,6 +23,7 @@ interface BillingHeaderProps {
   onOpenCamera: () => void;
   onOpenParkedBills: () => void;
   onOpenHelp: () => void;
+  onReturnToMunim?: () => void;
 }
 
 export const BillingHeader: React.FC<BillingHeaderProps> = ({
@@ -35,6 +36,7 @@ export const BillingHeader: React.FC<BillingHeaderProps> = ({
   onOpenCamera,
   onOpenParkedBills,
   onOpenHelp,
+  onReturnToMunim,
 }) => {
   const parkedBills = useCartStore(state => state.parkedBills);
   const clearCart = useCartStore(state => state.clearCart);
@@ -62,6 +64,18 @@ export const BillingHeader: React.FC<BillingHeaderProps> = ({
             <span className="text-[11px] font-mono text-slate-400">GST: {store.gstin}</span>
           </div>
         </div>
+
+        {onReturnToMunim && (
+          <button
+            type="button"
+            onClick={onReturnToMunim}
+            className="ml-2 px-2.5 py-1 text-xs font-semibold bg-[#1B59F8] hover:bg-blue-600 text-white rounded-md flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm"
+            title="Switch back to Munim SaaS ERP"
+          >
+            <span className="w-4 h-4 rounded bg-white text-[#1B59F8] font-bold text-[10px] flex items-center justify-center">m</span>
+            <span>Munim ERP</span>
+          </button>
+        )}
       </div>
 
       {/* Central Hardware Scanner Status & Quick Action Bar */}

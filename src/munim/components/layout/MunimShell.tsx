@@ -1,0 +1,161 @@
+import React, { useEffect, useCallback } from 'react';
+import { useMunimStore } from '../../store/munimStore';
+import { MunimSidebar } from './MunimSidebar';
+import { MunimHeader } from './MunimHeader';
+
+// Views
+import { DashboardView } from '../views/DashboardView';
+import { SalesOrderView } from '../views/SalesOrderView';
+import { CustomerView } from '../views/CustomerView';
+import { ItemMasterView } from '../views/ItemMasterView';
+import { ReportsView } from '../views/ReportsView';
+import { GenericModuleView } from '../views/GenericModuleView';
+
+// Modals
+import { CreateCustomerModal } from '../modals/CreateCustomerModal';
+import { CreateSalesOrderModal } from '../modals/CreateSalesOrderModal';
+import { CreateItemModal } from '../modals/CreateItemModal';
+import { GlobalSearchModal } from '../modals/GlobalSearchModal';
+import { KeyboardShortcutsModal } from '../modals/KeyboardShortcutsModal';
+import { TrialBuyNowModal } from '../modals/TrialBuyNowModal';
+import { LiveChatWidget } from '../modals/LiveChatWidget';
+import { WhatsAppModal } from '../modals/WhatsAppModal';
+import { BalanceConfirmationModal } from '../modals/BalanceConfirmationModal';
+import { TipsModal } from '../modals/TipsModal';
+import { QuickNotesModal } from '../modals/QuickNotesModal';
+
+interface MunimShellProps {
+  onSwitchToRetailPos?: () => void;
+}
+
+export const MunimShell: React.FC<MunimShellProps> = ({ onSwitchToRetailPos }) => {
+  const activeRoute = useMunimStore((s) => s.activeRoute);
+  const setActiveRoute = useMunimStore((s) => s.setActiveRoute);
+  const toggleSidebar = useMunimStore((s) => s.toggleSidebar);
+  const setIsGlobalSearchOpen = useMunimStore((s) => s.setIsGlobalSearchOpen);
+  const setIsShortcutsModalOpen = useMunimStore((s) => s.setIsShortcutsModalOpen);
+  const setIsCreateCustomerModalOpen = useMunimStore((s) => s.setIsCreateCustomerModalOpen);
+  const setIsCreateSalesOrderModalOpen = useMunimStore((s) => s.setIsCreateSalesOrderModalOpen);
+  const setIsCreateItemModalOpen = useMunimStore((s) => s.setIsCreateItemModalOpen);
+
+  // Global Keyboard Shortcuts handler
+  const handleKeyDown = useCallback(
+    (e: KeyboardEvent) => {
+      // Check for Alt shortcuts
+      if (e.altKey && !e.ctrlKey && !e.metaKey) {
+        switch (e.key.toLowerCase()) {
+          case 'n':
+            e.preventDefault();
+            if (activeRoute === 'customer') {
+              setIsCreateCustomerModalOpen(true);
+            } else if (activeRoute === 'item-master') {
+              setIsCreateItemModalOpen(true);
+            } else {
+              setIsCreateSalesOrderModalOpen(true);
+            }
+            break;
+          case 's':
+            e.preventDefault();
+            setIsGlobalSearchOpen(true);
+            break;
+          case 'd':
+            e.preventDefault();
+            setActiveRoute('dashboard');
+            break;
+          case 'c':
+            e.preventDefault();
+            setActiveRoute('customer');
+            break;
+          case 'o':
+            e.preventDefault();
+            setActiveRoute('sales-order');
+            break;
+          case 'i':
+            e.preventDefault();
+            setActiveRoute('item-master');
+            break;
+          case 'r':
+            e.preventDefault();
+            setActiveRoute('reports');
+            break;
+          case 'b':
+            e.preventDefault();
+            toggleSidebar();
+            break;
+          case 'h':
+            e.preventDefault();
+            setIsShortcutsModalOpen(true);
+            break;
+          default:
+            break;
+        }
+      }
+    },
+    [
+      activeRoute,
+      setIsCreateCustomerModalOpen,
+      setIsCreateItemModalOpen,
+      setIsCreateSalesOrderModalOpen,
+      setIsGlobalSearchOpen,
+      setActiveRoute,
+      toggleSidebar,
+      setIsShortcutsModalOpen,
+    ]
+  );
+
+  useEffect(() => {
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [handleKeyDown]);
+
+  // Render view depending on active route
+  const renderView = () => {
+    switch (activeRoute) {
+      case 'dashboard':
+        return <DashboardView />;
+      case 'sales-order':
+        return <SalesOrderView />;
+      case 'customer':
+        return <CustomerView />;
+      case 'item-master':
+        return <ItemMasterView />;
+      case 'reports':
+        return <ReportsView />;
+      default:
+        return <GenericModuleView route={activeRoute} />;
+    }
+  };
+
+  return (
+    <div className="w-screen h-screen overflow-hidden flex bg-[#F4F6F9] font-sans antialiased text-gray-800 select-none">
+      {/* Region 1: Fixed Left Sidebar */}
+      <MunimSidebar />
+
+      {/* Regions 2 & 3: Header and Main Workspace */}
+      <div className="flex-1 flex flex-col h-screen overflow-hidden">
+        {/* Region 2: Fixed Top Header (~56px) */}
+        <MunimHeader onSwitchToRetailPos={onSwitchToRetailPos} />
+
+        {/* Region 3: Flexible Main Content Workspace with rounded white card */}
+        <main className="flex-1 p-3 overflow-hidden bg-[#F4F6F9]">
+          <div className="h-full w-full bg-white rounded-xl border border-[#E5E7EB] shadow-xs flex flex-col overflow-hidden relative">
+            {renderView()}
+          </div>
+        </main>
+      </div>
+
+      {/* Global Modals */}
+      <CreateCustomerModal />
+      <CreateSalesOrderModal />
+      <CreateItemModal />
+      <GlobalSearchModal />
+      <KeyboardShortcutsModal />
+      <TrialBuyNowModal />
+      <LiveChatWidget />
+      <WhatsAppModal />
+      <BalanceConfirmationModal />
+      <TipsModal />
+      <QuickNotesModal />
+    </div>
+  );
+};

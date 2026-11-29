@@ -4,71 +4,67 @@
   * {
     box-sizing: border-box;
   }
-  body {
+  html, body, #root {
+    height: 100%;
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    padding: 0;
+    overflow: hidden;
+  }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #f8fafc;
-    color: #0f172a;
-    user-select: none;
-    overflow-x: hidden;
+    background-color: #F4F6F9;
+    color: #1F2937;
+    font-size: 13px;
+    line-height: 1.5;
   }
 }
 
-/* Soft ergonomic custom scrollbar for dense apparel POS display */
+/* Crisp Munim ERP custom scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(241, 245, 249, 0.8);
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.6);
-  border-radius: 3px;
+  background: #D1D5DB;
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.8);
+  background: #9CA3AF;
 }
 
-/* Thermal receipt print styling */
-@media print {
-  body * {
-    visibility: hidden;
-  }
-  #thermal-receipt-print-area, #thermal-receipt-print-area * {
-    visibility: visible;
-  }
-  #thermal-receipt-print-area {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 80mm;
-    margin: 0;
-    padding: 0;
-    background: white;
-    color: black;
-  }
-  #thermal-hangtag-print-area, #thermal-hangtag-print-area * {
-    visibility: visible;
-  }
-  #thermal-hangtag-print-area {
-    position: absolute;
-    left: 0;
-    top: 0;
-    margin: 0;
-    padding: 0;
-    background: white;
-    color: black;
-  }
+/* Munim Design Tokens and Utilities */
+.hairline-border {
+  border: 1px solid #E5E7EB;
 }
 
-@keyframes flashGreen {
-  0% { background-color: rgba(34, 197, 94, 0.35); }
-  100% { background-color: transparent; }
+.brand-blue-gradient {
+  background: linear-gradient(135deg, #1B59F8 0%, #0D47A1 100%);
 }
 
-.flash-green {
-  animation: flashGreen 0.7s ease-out;
+.table-header-soft {
+  background-color: #F8FAFC;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes flyoutAppear {
+  from { opacity: 0; transform: scale(0.96) translateX(-6px); }
+  to { opacity: 1; transform: scale(1) translateX(0); }
+}
+
+.animate-flyout {
+  animation: flyoutAppear 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modal {
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }

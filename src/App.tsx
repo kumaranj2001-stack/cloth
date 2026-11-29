@@ -43,6 +43,7 @@ import { AlterationModal } from './features/alteration/ui/AlterationModal';
 import { GstReportModal } from './features/compliance/ui/GstReportModal';
 import { ZReportModal } from './features/zreport/ui/ZReportModal';
 import { CashierPinOverlay } from './features/auth/ui/CashierPinOverlay';
+import { MunimShell } from './munim/components/layout/MunimShell';
 
 type NavTab = 'billing' | 'stock_aging';
 
@@ -54,7 +55,7 @@ interface ScanToastNotification {
   price: number;
 }
 
-const MainPosApp: React.FC = () => {
+const MainPosApp: React.FC<{ onReturnToMunim?: () => void }> = ({ onReturnToMunim }) => {
   const { variantRepo } = useRepositories();
 
   // Store & Staff session
@@ -246,6 +247,7 @@ const MainPosApp: React.FC = () => {
         onOpenCamera={() => setIsCameraOpen(true)}
         onOpenParkedBills={() => setIsParkedBillsOpen(true)}
         onOpenHelp={() => setIsHelpOpen(true)}
+        onReturnToMunim={onReturnToMunim}
       />
 
       {/* Module Sub-Navigation Ribbon (Streamlined without visual clutter) */}
@@ -496,9 +498,15 @@ const MainPosApp: React.FC = () => {
 };
 
 export function App() {
+  const [appMode, setAppMode] = useState<'munim' | 'retail_pos'>('munim');
+
   return (
     <RepositoryProvider>
-      <MainPosApp />
+      {appMode === 'munim' ? (
+        <MunimShell onSwitchToRetailPos={() => setAppMode('retail_pos')} />
+      ) : (
+        <MainPosApp onReturnToMunim={() => setAppMode('munim')} />
+      )}
     </RepositoryProvider>
   );
 }
